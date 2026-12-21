@@ -338,7 +338,7 @@ document.getElementById("lq").oninput=function(){drawLib();};
 
 /* ---- thống kê ---- */
 /* Dán địa chỉ Web App của Google Apps Script vào đây để thống kê chung cho mọi người học. Để trống = chỉ thống kê trên máy này. */
-var STATS_URL="";
+var STATS_URL="https://script.google.com/macros/s/AKfycbyqg-0Jka3c3g2CDMsPGgjmNMm45zMElwtRwTnuqXA0H7a8G6YTR_587hGoMxXwMbYHqQ/exec";
 var UID=null;
 try{UID=localStorage.getItem("ontap_uid");if(!UID){UID="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem("ontap_uid",UID);}}catch(e){UID="u"+Math.random().toString(36).slice(2,10);}
 var LOCAL={visits:0,sessions:0,answered:0,correct:0,first:0};
