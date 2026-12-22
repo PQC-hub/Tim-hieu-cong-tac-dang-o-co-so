@@ -50,19 +50,20 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-lin
 .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
 .hero .star{position:absolute;right:-26px;bottom:-46px;font-size:210px;opacity:.09;fill:#fff;stroke:none;width:1em;height:1em}
 .hero .tx{position:relative;flex:1;min-width:0}
-.hero .kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:#f6d684;margin-bottom:6px}
+.hero .kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
 .hero h1{margin:0 0 8px;font-size:22px;line-height:1.28;font-weight:800}
 .hero p{margin:0;font-size:14px;opacity:.93}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);border-radius:30px;padding:4px 12px;font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
-.ring{--p:0;position:relative;flex:none;width:104px;height:104px;border-radius:50%;background:conic-gradient(#f6d684 calc(var(--p)*1%),rgba(255,255,255,.2) 0);display:grid;place-items:center;transition:.6s}
+.ring{--p:0;position:relative;flex:none;width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--gold2) calc(var(--p)*1%),rgba(255,255,255,.2) 0);display:grid;place-items:center;transition:.6s}
 .ring i{width:82px;height:82px;border-radius:50%;background:#8a1519;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:22px;box-shadow:inset 0 0 14px rgba(0,0,0,.25)}
 .ring small{display:block;font-size:10px;font-weight:600;opacity:.8;margin-top:-6px;text-align:center}
-@media(max-width:520px){.hero{flex-direction:column-reverse;align-items:flex-start;padding:20px 18px}.hero h1{font-size:20px}.ring{align-self:flex-end;position:absolute;right:16px;top:14px;width:76px;height:76px}.ring i{width:58px;height:58px;font-size:16px}.hero .tx{padding-top:8px;margin-top:62px}}
+@media(max-width:520px){.hero{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:16px}.hero h1{font-size:17px;margin:0 0 6px}.hero p{font-size:13px}.ring{position:static;width:62px;height:62px}.ring i{width:47px;height:47px;font-size:14px}.hero .chips{flex:0 0 100%;margin-top:2px;gap:6px;flex-wrap:nowrap}.chip{font-size:12px;padding:3px 9px;white-space:nowrap}}
 
 /* ---------- buttons ---------- */
 .navrow{scroll-margin-bottom:150px}.view{padding-bottom:140px}
 .navrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.navrow .btn{justify-content:center;width:100%}
+.row.two{display:grid;grid-template-columns:1fr 1fr}.row.two .btn{justify-content:center;padding-left:10px;padding-right:10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:center}
 .btn{appearance:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 18px;border-radius:15px;font:inherit;font-weight:650;cursor:pointer;box-shadow:var(--sh2);transition:transform .12s,box-shadow .15s,border-color .15s}
 .btn:hover{box-shadow:var(--sh);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
@@ -186,12 +187,33 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 @keyframes floatup{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-80px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- trợ lý AI ---------- */
+.aibtn{border-color:var(--gold)!important}
+.ai-body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5;word-wrap:break-word}
+.msg.user{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.ai small{display:block;margin-top:6px;opacity:.65;font-size:11.5px}
+.msg.sys{align-self:center;font-size:12.5px;opacity:.75;text-align:center}
+.ctxbox{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:12.5px;opacity:.9}
+.ai-chips{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 14px 8px}.ai-chips::-webkit-scrollbar{display:none}.ai-chips .gc{flex:none}
+.ai-chips .gc{white-space:nowrap}
+.ai-in{display:flex;gap:8px;padding:8px 14px 14px;border-top:1px solid var(--line)}
+.ai-in input{flex:1;min-width:0;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+.ai-in input:focus{outline:none;border-color:var(--red)}
+.ai-in select{border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:6px}
+.scn h5{margin:8px 0 2px;font-size:13px;color:var(--red)}
+.scn ul{margin:4px 0 4px 18px;padding:0}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:currentColor;opacity:.4;animation:dt 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dt{50%{opacity:1}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <button class="logo" id="logoBtn" aria-label="Về trang chủ"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></button>
-  <div class="brand" id="brandBtn"><b>Công tác Đảng ở cơ sở</b><span>Dành cho Bí thư, Phó Bí thư chi bộ thôn, tổ dân phố</span></div>
+  <div class="brand" id="brandBtn"><b>Công tác Đảng ở cơ sở</b><span>Dành cho Bí thư, Phó Bí thư chi bộ thôn, tổ dân phố · v9 · 12/2026</span></div>
   <button class="ibtn dsk" id="homeBtn" title="Trang chủ" aria-label="Trang chủ"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
   <button class="ibtn" id="libBtn" title="Văn bản nguồn" aria-label="Văn bản nguồn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M9 7h6M9 11h6"/></svg></button>
   <button class="ibtn" id="sndBtn" title="Bật/tắt âm thanh" aria-label="Âm thanh">🔊</button>
@@ -199,7 +221,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
 </div></header>
 
 <main class="wrap"><div id="app"></div>
-  <div class="foot">LƯU Ý: KHI ÁP DỤNG THƯC TẾ CẦN ĐỐI CHIẾU VỚI VĂN BẢN GỐC VÀ HƯỚNG DẪN CỦA ĐẢNG<br>Biên tập tháng 12/2026: Phạm Quang Chinh<br>Quá trình biên soạn không tránh khỏi sai sót, mọi góp ý xin gửi về phqchg@gmail.com</div>
+  <div class="foot">KHI ÁP DỤNG THƯC TẾ CẦN ĐỐI CHIẾU VỚI VĂN BẢN GỐC<br>Quá trình biên soạn không tránh khỏi sai sót, mọi góp ý xin gửi về phqchg@gmail.com<br>Biên tập tháng 12/2026: Phạm Quang Chinh</div>
 </main>
 
 <div class="dock"><nav id="dock">
@@ -216,6 +238,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <div class="dsearch"><input id="lq" class="search" placeholder="Tìm văn bản (ví dụ: 207, kỷ luật, đảng phí…)"></div>
   <div class="gchips" id="gchips"></div>
   <div class="dbody" id="lcont"></div>
+</aside>
+<aside class="drawer" id="aiD" aria-hidden="true" role="dialog" aria-label="Trợ lý AI">
+  <div class="dh"><h2>🤖 Trợ lý AI</h2><p id="aiSub">Chỉ trả lời dựa trên nội dung ôn tập trong app. AI có thể sai, luôn đối chiếu văn bản gốc.</p>
+    <button class="ibtn x" id="aiClose" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ai-body" id="aiBody"></div>
+  <div class="ai-chips" id="aiChips"></div>
+  <div class="ai-in"><input id="aiIn" maxlength="400" placeholder="Nhập câu hỏi…" autocomplete="off"><button class="btn primary small" id="aiSend">Gửi</button></div>
 </aside>
 <canvas id="fx"></canvas>
 
@@ -317,9 +346,89 @@ function openLib(topic){
   document.getElementById("lq").value="";
   drawLib();drawer.classList.add("on");scrim.classList.add("on");drawer.setAttribute("aria-hidden","false");libOpen=true;
 }
-function closeLib(){drawer.classList.remove("on");scrim.classList.remove("on");drawer.setAttribute("aria-hidden","true");libOpen=false;}
-scrim.onclick=closeLib;document.getElementById("dClose").onclick=function(){SFX.click();closeLib();};
-addEventListener("keydown",function(e){if(e.key==="Escape"&&libOpen)closeLib();});
+function closeLib(){drawer.classList.remove("on");if(!aiOpen)scrim.classList.remove("on");drawer.setAttribute("aria-hidden","true");libOpen=false;}
+scrim.onclick=function(){closeLib();closeAI();};document.getElementById("dClose").onclick=function(){SFX.click();closeLib();};
+addEventListener("keydown",function(e){if(e.key==="Escape"){if(libOpen)closeLib();if(aiOpen)closeAI();}});
+
+/* ---------- Trợ lý AI (Gemini qua Apps Script) ---------- */
+var aiOpen=false,aiCtx=null,aiBusy=false;
+function aiNorm(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+function ctxOfQ(i){var q=Q[i];return "Câu hỏi: "+q[1]+"\nĐáp án đúng: "+q[2][0]+"\nCác đáp án sai: "+q[2].slice(1).join(" | ")+"\nGiải thích và căn cứ: "+q[3];}
+function retrieve(txt){
+  var stop={"cua":1,"cho":1,"nhung":1,"mot":1,"cac":1,"khi":1,"nao":1,"the":1,"nao":1,"duoc":1,"khong":1,"la":1,"va":1,"co":1,"thi":1,"nay":1,"gi":1,"sao":1};
+  var tk=aiNorm(txt).split(/[^a-z0-9]+/).filter(function(w){return w.length>=2&&!stop[w];});
+  var sc=Q.map(function(q,i){var hay=aiNorm(q[1]+" "+q[2][0]+" "+q[3]),n=0;tk.forEach(function(w){if(hay.indexOf(w)>=0)n+=(w.length>3?2:1);});return [n,i];});
+  sc.sort(function(a,b){return b[0]-a[0];});
+  return sc.filter(function(x){return x[0]>0;}).slice(0,5).map(function(x){return ctxOfQ(x[1]);}).join("\n---\n");
+}
+function aiMsg(cls,html){var b=document.getElementById("aiBody"),d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d;}
+function aiFmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");}
+function aiChips(list){
+  var c=document.getElementById("aiChips");c.innerHTML="";
+  list.forEach(function(x){var b=document.createElement("button");b.className="gc";b.textContent=x[0];b.onclick=function(){x[1]();};c.appendChild(b);});
+}
+function openAI(o){
+  o=o||{};aiOpen=true;aiBusy=false;aiCtx=(o.q!=null)?{q:o.q}:null;
+  var b=document.getElementById("aiBody");b.innerHTML="";
+  var sub=document.getElementById("aiSub");
+  if(!STATS_URL){aiMsg("sys","Trợ lý AI chưa được bật cho bản này (chưa gắn địa chỉ máy chủ).");}
+  else if(aiCtx){
+    sub.textContent="Đang hỏi về câu hiện tại. AI chỉ dựa trên câu hỏi, đáp án và căn cứ trong app.";
+    aiMsg("ctxbox ctxbox",esc("Câu: "+Q[o.q][1]));
+    aiChips([["Giải thích dễ hiểu hơn",function(){aiAsk("Giải thích dễ hiểu hơn cho người làm Bí thư chi bộ thôn.");}],["Cho ví dụ thực tế ở thôn",function(){aiAsk("Cho một ví dụ thực tế ở thôn, tổ dân phố để dễ nhớ.");}],["Vì sao đáp án kia sai?",function(){aiAsk("Vì sao các đáp án còn lại chưa đúng?");}]]);
+  }else{
+    sub.textContent="Hỏi đáp nghiệp vụ. AI chỉ trả lời trong phạm vi các câu hỏi và căn cứ có trong app.";
+    aiMsg("sys","Xin chào! Bạn có thể hỏi về nghiệp vụ chi bộ, hoặc bấm tạo tình huống mới để luyện xử lý.");
+    var chips=[["✨ Tình huống mới",function(){aiScenario(0);}]];
+    for(var t=1;t<=5;t++)(function(t){chips.push(["TH nội dung "+t,function(){aiScenario(t);}]);})(t);
+    aiChips(chips);
+  }
+  document.getElementById("aiD").classList.add("on");document.getElementById("scrim").classList.add("on");document.getElementById("aiD").setAttribute("aria-hidden","false");
+  setTimeout(function(){document.getElementById("aiIn").focus();},350);
+}
+function closeAI(){aiOpen=false;document.getElementById("aiD").classList.remove("on");document.getElementById("aiD").setAttribute("aria-hidden","true");if(!libOpen)document.getElementById("scrim").classList.remove("on");}
+function aiPost(payload,done){
+  if(aiBusy)return;aiBusy=true;
+  var wait=aiMsg("ai",'<span class="dots"><i></i><i></i><i></i></span>');
+  var ac=("AbortController" in window)?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},40000);
+  fetch(STATS_URL,{method:"POST",body:JSON.stringify(Object.assign({action:"ai",uid:UID},payload)),signal:ac?ac.signal:undefined})
+   .then(function(r){return r.json();})
+   .then(function(j){clearTimeout(tm);aiBusy=false;wait.remove();done(j);})
+   .catch(function(){clearTimeout(tm);aiBusy=false;wait.remove();aiMsg("sys","Không kết nối được trợ lý AI. Kiểm tra mạng rồi thử lại.");});
+}
+function aiErr(j){
+  var m={no_key:"Trợ lý AI chưa được cấu hình khóa trên máy chủ.",limit:"Bạn đã dùng hết lượt hỏi AI trong khoảng thời gian này. Vui lòng thử lại sau vài giờ.",busy:"Hệ thống AI đang quá tải, vui lòng thử lại sau.",upstream:"Dịch vụ AI tạm thời gặp lỗi, vui lòng thử lại.",bad:"Yêu cầu không hợp lệ."};
+  aiMsg("sys",m[j&&j.error]||"Trợ lý AI chưa phản hồi được.");
+}
+function aiAsk(msg){
+  msg=String(msg||"").trim().slice(0,400);if(!msg||aiBusy)return;
+  if(!STATS_URL)return;
+  var ctx=aiCtx?ctxOfQ(aiCtx.q):retrieve(msg);
+  aiMsg("user",esc(msg));
+  if(!ctx){aiMsg("ai","Mình chưa tìm thấy nội dung liên quan trong bộ câu hỏi và căn cứ của app, nên chưa thể trả lời chắc chắn. Bạn thử hỏi cụ thể hơn (ví dụ: đảng phí, chuyển sinh hoạt, xếp loại…) hoặc đối chiếu văn bản gốc.<small>Phạm vi: chỉ nội dung có trong app.</small>");return;}
+  aiPost({mode:aiCtx?"explain":"ask",msg:msg,ctx:ctx},function(j){
+    if(!j||!j.ok)return aiErr(j);
+    aiMsg("ai",aiFmt(j.text)+"<small>Do AI tạo, có thể sai. Hãy đối chiếu văn bản nguồn.</small>");
+  });
+}
+function aiScenario(t){
+  if(aiBusy||!STATS_URL)return;
+  var ids=idsOf(t||undefined).slice().sort(function(){return Math.random()-.5;}).slice(0,5);
+  var ctx=ids.map(ctxOfQ).join("\n---\n");
+  aiMsg("user","Tạo tình huống mới"+(t?" – "+TOPICS[t].n:""));
+  aiPost({mode:"scenario",ctx:ctx},function(j){
+    if(!j||!j.ok||!j.data)return aiErr(j);
+    var d=j.data,h='<div class="scn"><b>Tình huống:</b> '+esc(d.tinh_huong||"")+'<h5>Câu hỏi</h5>'+esc(d.cau_hoi||"")+'<div id="scnAns" style="display:none"><h5>Hướng xử lý gợi ý</h5><ul>';
+    (d.huong_xu_ly||[]).forEach(function(x){h+="<li>"+esc(x)+"</li>";});
+    h+="</ul>"+(d.can_cu?"<h5>Căn cứ</h5>"+esc(d.can_cu):"")+'</div><button class="btn small" style="margin-top:8px" data-rv>Xem hướng xử lý gợi ý</button></div><small>Tình huống do AI tạo từ nội dung trong app, chỉ để luyện tập. Hãy đối chiếu văn bản gốc.</small>';
+    var el=aiMsg("ai",h);
+    var btn=el.querySelector("[data-rv]");btn.onclick=function(){el.querySelector("#scnAns").style.display="block";btn.remove();};
+  });
+}
+document.getElementById("aiClose").onclick=function(){SFX.click();closeAI();};
+document.getElementById("aiSend").onclick=function(){var i=document.getElementById("aiIn");var v=i.value;i.value="";aiAsk(v);};
+document.getElementById("aiIn").addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Enter"){e.preventDefault();document.getElementById("aiSend").click();}});
+
 function drawLib(){
   var q=(document.getElementById("lq").value||"").toLowerCase();
   var ch='<button class="gc'+(libF===null&&!libIds?' on':'')+'" data-g="all">Tất cả</button>';
@@ -347,28 +456,18 @@ document.getElementById("lq").oninput=function(){drawLib();};
 /* ---- thống kê ---- */
 /* Dán địa chỉ Web App của Google Apps Script vào đây để thống kê chung cho mọi người học. Để trống = chỉ thống kê trên máy này. */
 var STATS_URL="https://script.google.com/macros/s/AKfycbyqg-0Jka3c3g2CDMsPGgjmNMm45zMElwtRwTnuqXA0H7a8G6YTR_587hGoMxXwMbYHqQ/exec";
-var UID=null,OLD=0;
-try{var k=localStorage.getItem("ontap_old");if(k===null){k=localStorage.getItem("ontap_uid")?"1":"0";localStorage.setItem("ontap_old",k);}OLD=+k;}catch(e){}
+var UID=null;
 try{UID=localStorage.getItem("ontap_uid");if(!UID){UID="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem("ontap_uid",UID);}}catch(e){UID="u"+Math.random().toString(36).slice(2,10);}
 var LOCAL={visits:0,sessions:0,answered:0,correct:0,first:0};
 try{LOCAL=JSON.parse(localStorage.getItem("ontap_local")||"")||LOCAL;}catch(e){}
 function saveLocal(){try{localStorage.setItem("ontap_local",JSON.stringify(LOCAL));}catch(e){}}
-function rid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
-var PKEY="ontap_pending_v2",SID="";
-function pend(){try{return JSON.parse(localStorage.getItem(PKEY)||"[]");}catch(e){return [];}}
-function setPend(a){try{localStorage.setItem(PKEY,JSON.stringify(a.slice(-300)));}catch(e){}}
-function send(m){
-  fetch(STATS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(m),keepalive:true})
-  .then(function(){setPend(pend().filter(function(x){return x.eid!==m.eid;}));}).catch(function(){});
-}
 function track(ev,data){
   if(!STATS_URL)return;
-  var m={v:2,old:OLD,t:new Date().toISOString(),app:"on-tap-cam-nang-v9",eid:rid(),ev:ev,uid:UID,sid:SID,ms:Date.now(),d:data||{}};
-  var p=pend();p.push(m);setPend(p);
-  try{send(m);}catch(e){}
+  try{
+    var body=JSON.stringify({ev:ev,uid:UID,d:data||{},t:new Date().toISOString(),app:"on-tap-cam-nang-v9"});
+    fetch(STATS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body,keepalive:true}).catch(function(){});
+  }catch(e){}
 }
-try{pend().forEach(send);}catch(e){}
-addEventListener("online",function(){pend().forEach(send);});
 LOCAL.visits++;if(!LOCAL.first)LOCAL.first=Date.now();saveLocal();
 track("visit",{});
 function kpi(v,l){return '<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>';}
@@ -382,26 +481,27 @@ function home(){
   setKey(null);setNav("home");
   var all=stat(idsOf()),pc=Math.round(all.c*100/all.n);
   var h='<section class="hero"><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'+
-    '<div class="tx"><span class="kick">Chào mừng</span><h1>Bạn tham gia tìm hiểu nghiệp vụ công tác Đảng ở cơ sở</h1>'+
-    '<p>Đã làm đúng '+all.c+'/'+all.n+' câu'+(all.w?' · '+all.w+' câu cần ôn lại':' · hãy bắt đầu từ một nội dung bên dưới')+'</p>'+
-    '<div class="chips"><span class="chip">⭐ Cấp '+level()+'</span><span class="chip">✨ '+XP.xp+' điểm</span><span class="chip">🔥 Chuỗi tốt nhất '+XP.best+'</span></div></div>'+
-    '<div class="ring" style="--p:'+pc+'"><i>'+pc+'%</i></div></section>';
-  h+='<div class="row"><button class="btn primary" id="bAll">'+SVG.play+' Ôn toàn bộ ('+all.n+' câu)</button>'+
+    '<div class="tx"><h1>Chào mừng bạn đã tham gia tìm hiểu nghiệp vụ công tác Đảng ở cơ sở</h1>'+
+    '<p>Đã làm đúng '+all.c+'/'+all.n+' câu'+(all.w?' · '+all.w+' câu cần ôn lại':' · hãy bắt đầu từ một nội dung bên dưới')+'</p></div>'+
+    '<div class="ring" style="--p:'+pc+'"><i>'+pc+'%</i></div>'+'<div class="chips"><span class="chip">⭐ Cấp '+level()+'</span><span class="chip">✨ '+XP.xp+' điểm</span><span class="chip" title="Số câu trả lời đúng liên tiếp nhiều nhất của bạn">🔥 Kỷ lục liên tiếp: '+XP.best+'</span></div>'+'</section>';
+  h+='<div class="row two"><button class="btn primary" id="bAll">'+SVG.play+' Ôn toàn bộ ('+all.n+')</button>'+
      '<button class="btn" id="bWrong"'+(all.w?'':' disabled')+'>'+SVG.redo+' Ôn câu sai ('+all.w+')</button></div>';
   h+='<label class="chk"><input type="checkbox" id="cShuf"'+(shuffleQ?' checked':'')+'> Xáo thứ tự câu hỏi</label>';
-  h+='<h3 class="sec">Chọn chuyên đề</h3><div class="grid">';
+  h+='<h3 class="sec">Chọn nội dung</h3><div class="grid">';
   for(var t=1;t<=6;t++){
     var s=stat(idsOf(t)),p=Math.round(s.c*100/s.n);
     h+='<button class="topic" data-t="'+t+'" style="--c1:'+HUE[t][0]+';--c2:'+HUE[t][1]+';animation-delay:'+(t*70)+'ms"><span class="tile">'+ICON[t]+'</span><span class="bd"><b>'+TOPICS[t].n+'</b><span class="t">'+esc(TOPICS[t].t)+'</span><small>'+s.n+' câu · đúng '+s.c+(s.w?' · sai '+s.w:'')+' · '+p+'%</small><div class="meter"><i style="width:'+p+'%"></i></div></span></button>';
   }
   h+='</div><button class="cta" id="bLib2"><span class="tile">'+SVG.book+'</span><span><b>Văn bản nguồn</b><span>25 đường dẫn tới văn bản gốc trong Cẩm nang — mở bất cứ lúc nào, kể cả khi đang làm bài.</span></span></button>';
+  h+='<button class="cta" id="bAI2"><span class="tile">🤖</span><span><b>Trợ lý AI</b><span>Hỏi đáp nghiệp vụ và tạo tình huống mới để luyện xử lý. AI chỉ dựa trên nội dung trong app.</span></span></button>';
   h+='<div class="row"><button class="btn small" id="bReset">Xóa tiến độ</button></div>';
   render(h);
   document.getElementById("cShuf").onchange=function(){shuffleQ=this.checked;};
   document.getElementById("bAll").onclick=function(){SFX.click();start(idsOf(),"Toàn bộ");};
   document.getElementById("bWrong").onclick=function(){SFX.click();start(wrongIds(),"Câu sai");};
   document.getElementById("bLib2").onclick=function(){SFX.open();openLib(null);};
-  document.getElementById("bReset").onclick=function(){if(confirm("Xóa toàn bộ tiến độ và điểm đã lưu trên máy này?")){S={};XP={xp:0,best:0};save();LOCAL.sessions=0;LOCAL.answered=0;LOCAL.correct=0;saveLocal();home();}};
+  document.getElementById("bAI2").onclick=function(){SFX.open();openAI({});};
+  document.getElementById("bReset").onclick=function(){if(confirm("Xóa toàn bộ tiến độ và điểm đã lưu trên máy này?")){S={};XP={xp:0,best:0};save();home();}};
   Array.prototype.forEach.call(document.querySelectorAll(".topic"),function(b){
     b.onclick=function(){SFX.click();var t=+b.getAttribute("data-t");start(idsOf(t),TOPICS[t].n,t);};
   });
@@ -413,7 +513,7 @@ function start(ids,lb,tp){curT=tp||0;hist={};done=[];answeredCur=false;
   if(!ids.length)return;
   ac();
   queue=shuffleQ?shuffle(ids):ids.slice();pos=0;score=0;wrongNow=[];label=lb;streak=0;sessXP=0;
-  LOCAL.sessions++;saveLocal();SID=rid();track("start",{label:lb,n:ids.length});
+  LOCAL.sessions++;saveLocal();track("start",{label:lb,n:ids.length});
   showQ();
 }
 function showQ(){
@@ -442,7 +542,7 @@ function showQ(){
     showFb(i,H.opts[H.pick].ok);
   }
   setKey(function(e){
-    if(libOpen)return;
+    if(libOpen||aiOpen)return;
     var n=parseInt(e.key,10);
     if(!locked&&n>=1&&n<=4&&btns[n-1])btns[n-1].click();
     else if(e.key==="ArrowLeft"){document.getElementById("bPrev").click();}
@@ -451,8 +551,9 @@ function showQ(){
 }
 function showFb(i,ok){
   var tp=Q[i][0],fb=document.getElementById("fb");
-  fb.innerHTML='<div class="exp"><b>'+(ok?'✔ Chính xác!':'✘ Chưa đúng.')+'</b> '+esc(Q[i][3])+'</div><div class="row"><button class="btn small" id="bSrc">'+SVG.book+' Văn bản nguồn</button></div>';
+  fb.innerHTML='<div class="exp"><b>'+(ok?'✔ Chính xác!':'✘ Chưa đúng.')+'</b> '+esc(Q[i][3])+'</div><div class="row"><button class="btn small" id="bSrc">'+SVG.book+' Văn bản nguồn</button><button class="btn small aibtn" id="bAI">🤖 Hỏi AI</button></div>';
   document.getElementById("bSrc").onclick=function(){SFX.open();openLibDocs(Q[i][4],tp);};
+  document.getElementById("bAI").onclick=function(){SFX.open();openAI({q:i});};
 }
 function answer(i,o,btns,opts){
   if(locked)return;locked=true;
@@ -471,7 +572,6 @@ function answer(i,o,btns,opts){
     SFX.bad();vib([60,40,60]);
   }
   save();
-  track("answer",{t:Q[i][0],n:1,c:o.ok?1:0});
   showFb(i,o.ok);
   var sb=document.querySelector(".sub");if(sb)sb.textContent="Câu "+(pos+1)+"/"+queue.length+" · đã trả lời "+done.length;
   var pb=document.querySelector(".pbar i");if(pb)pb.style.width=Math.round(done.length*100/queue.length)+"%";
@@ -518,16 +618,11 @@ function statsPage(){
     g.innerHTML='<div class="card"><b>Thống kê chung chưa được bật.</b><br><span class="sub">Hiện app chỉ đếm trên thiết bị này. Để theo dõi tổng số người và lượt học của tất cả mọi người, cần gắn Google Apps Script rồi dán địa chỉ vào biến STATS_URL trong app.</span></div>';
   }else{
     g.innerHTML='<div class="card">Đang tải số liệu chung…</div>';
-    fetch(STATS_URL+"?action=summary&_="+Date.now()).then(function(r){return r.json();}).then(function(d){
-      var cu=d.v!==2;
-      var pc=function(c,a){return a?Math.round(c*100/a)+"%":"–";};
-      var box=function(v,l){return v==null?"":kpi(v,l);};
-      var o='<h3 class="sec">Toàn bộ người học</h3><div class="kpis">'+box(d.users,"thiết bị truy cập")+box(d.learners,"thiết bị đã làm bài")+box(d.visits,"lượt mở app")+box(d.visitsToday,"lượt mở hôm nay")+box(d.sessions,"lượt bắt đầu làm bài")+box(d.finished,"lượt xem kết quả")+box(d.answered,cu?"câu đã trả lời (bài hoàn thành)":"lượt trả lời câu hỏi")+kpi(pc(d.correct,d.answered),"tỷ lệ đúng")+'</div>';
-      o+='<h3 class="sec">Theo nội dung (toàn bộ người học)</h3><table><tr><th>Nội dung</th><th>Đúng</th><th>Sai</th><th>Tỷ lệ đúng</th></tr>';
-      for(var t=1;t<=6;t++){var x=(d.byTopic||{})[t]||{},co=x.a>0;o+='<tr><td>'+TOPICS[t].n+'</td><td>'+(co?x.c:"–")+'</td><td>'+(co?x.a-x.c:"–")+'</td><td>'+(co?pc(x.c,x.a):"–")+'</td></tr>';}
-      o+='</table>';
-      g.innerHTML=o+'<p class="sub">Mỗi trình duyệt được tính là một thiết bị.</p>';
-    }).catch(function(){g.innerHTML='<div class="card">Chưa tải được số liệu chung (kiểm tra kết nối mạng).</div>';});
+    fetch(STATS_URL+"?action=summary").then(function(r){return r.json();}).then(function(d){
+      var fin=d.finished||0;var o='<h3 class="sec">Toàn bộ người học</h3><div class="kpis">'+kpi(d.users,"người truy cập")+kpi(d.learners!=null?d.learners:"–","người đã làm bài")+kpi(d.visits,"lượt mở app")+kpi(d.visitsToday!=null?d.visitsToday:"–","lượt mở hôm nay")+kpi(d.sessions,"lượt bắt đầu làm bài")+kpi(d.finished!=null?d.finished:"–","lượt hoàn thành")+kpi(d.answered,"câu đã trả lời (bài hoàn thành)")+kpi(d.answered?Math.round(d.correct*100/d.answered)+"%":"–","tỷ lệ đúng")+'</div>';
+      if(d.byTopic){o+='<table><tr><th>Nội dung</th><th>Lượt làm</th><th>Tỷ lệ đúng</th></tr>';for(var t=1;t<=6;t++){var x=d.byTopic[t]||{n:0,c:0,a:0};o+='<tr><td>'+TOPICS[t].n+'</td><td>'+x.n+'</td><td>'+(x.a?Math.round(x.c*100/x.a)+"%":"–")+'</td></tr>';}o+='</table>';}
+      g.innerHTML=o;
+    }).catch(function(){g.innerHTML='<div class="card">Chưa tải được số liệu chung (kiểm tra địa chỉ STATS_URL hoặc kết nối mạng).</div>';});
   }
 }
 
