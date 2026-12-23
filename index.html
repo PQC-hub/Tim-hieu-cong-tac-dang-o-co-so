@@ -623,6 +623,7 @@ function statsPage(){
     fetch(STATS_URL+"?action=summary").then(function(r){return r.json();}).then(function(d){
       var fin=d.finished||0;var o='<h3 class="sec">Toàn bộ người học</h3><div class="kpis">'+kpi(d.users,"người truy cập")+kpi(d.learners!=null?d.learners:"–","người đã làm bài")+kpi(d.visits,"lượt mở app")+kpi(d.visitsToday!=null?d.visitsToday:"–","lượt mở hôm nay")+kpi(d.sessions,"lượt bắt đầu làm bài")+kpi(d.finished!=null?d.finished:"–","lượt hoàn thành")+kpi(d.answered,"câu đã trả lời (bài hoàn thành)")+kpi(d.answered?Math.round(d.correct*100/d.answered)+"%":"–","tỷ lệ đúng")+'</div>';
       if(d.byTopic){o+='<table><tr><th>Nội dung</th><th>Lượt làm</th><th>Tỷ lệ đúng</th></tr>';for(var t=1;t<=6;t++){var x=d.byTopic[t]||{n:0,c:0,a:0};o+='<tr><td>'+TOPICS[t].n+'</td><td>'+x.n+'</td><td>'+(x.a?Math.round(x.c*100/x.a)+"%":"–")+'</td></tr>';}o+='</table>';}
+      if(d.fb)o+='<h3 class="sec">Đánh giá của người dùng</h3><div class="kpis">'+kpi(d.fb[3]||0,"😊 Tốt")+kpi(d.fb[2]||0,"😐 Trung bình")+kpi(d.fb[1]||0,"☹️ Kém")+'</div>';
       g.innerHTML=o;
     }).catch(function(){g.innerHTML='<div class="card">Chưa tải được số liệu chung (kiểm tra địa chỉ STATS_URL hoặc kết nối mạng).</div>';});
   }
