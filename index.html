@@ -354,6 +354,7 @@ addEventListener("keydown",function(e){if(e.key==="Escape"){if(libOpen)closeLib(
 var aiOpen=false,aiCtx=null,aiBusy=false;
 function aiNorm(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
 function ctxOfQ(i){var q=Q[i];return "Câu hỏi: "+q[1]+"\nĐáp án đúng: "+q[2][0]+"\nCác đáp án sai: "+q[2].slice(1).join(" | ")+"\nGiải thích và căn cứ: "+q[3];}
+var APP_INFO="Giới thiệu app: App ôn tập nghiệp vụ công tác Đảng ở cơ sở, dành cho Bí thư, Phó Bí thư chi bộ thôn, tổ dân phố và đảng viên quan tâm. App giúp tự học, ôn tập bằng câu hỏi trắc nghiệm có giải thích và căn cứ, làm lại câu sai, mở văn bản nguồn, hỏi Trợ lý AI và luyện xử lý tình huống. App dùng để học tập, không phải thi; khi áp dụng phải đối chiếu văn bản gốc.";
 function retrieve(txt){
   var stop={"cua":1,"cho":1,"nhung":1,"mot":1,"cac":1,"khi":1,"nao":1,"the":1,"nao":1,"duoc":1,"khong":1,"la":1,"va":1,"co":1,"thi":1,"nay":1,"gi":1,"sao":1};
   var tk=aiNorm(txt).split(/[^a-z0-9]+/).filter(function(w){return w.length>=2&&!stop[w];});
@@ -377,7 +378,7 @@ function openAI(o){
     aiMsg("ctxbox ctxbox",esc("Câu: "+Q[o.q][1]));
     aiChips([["Giải thích dễ hiểu hơn",function(){aiAsk("Giải thích dễ hiểu hơn cho người làm Bí thư chi bộ thôn.");}],["Cho ví dụ thực tế ở thôn",function(){aiAsk("Cho một ví dụ thực tế ở thôn, tổ dân phố để dễ nhớ.");}],["Vì sao đáp án kia sai?",function(){aiAsk("Vì sao các đáp án còn lại chưa đúng?");}]]);
   }else{
-    sub.textContent="Hỏi đáp nghiệp vụ. AI ưu tiên nội dung trong app, khi cần sẽ tìm thêm trên web.";
+    sub.textContent="Hỏi đáp nghiệp vụ dựa trên nội dung trong app. AI có thể sai, hãy đối chiếu văn bản gốc.";
     aiMsg("sys","Xin chào! Bạn có thể hỏi về nghiệp vụ chi bộ, hoặc bấm tạo tình huống mới để luyện xử lý.");
     var chips=[["✨ Tình huống mới",function(){aiScenario(0);}]];
     for(var t=1;t<=5;t++)(function(t){chips.push(["TH nội dung "+t,function(){aiScenario(t);}]);})(t);
@@ -403,7 +404,7 @@ function aiErr(j){
 function aiAsk(msg){
   msg=String(msg||"").trim().slice(0,400);if(!msg||aiBusy)return;
   if(!STATS_URL)return;
-  var ctx=aiCtx?ctxOfQ(aiCtx.q):retrieve(msg);
+  var ctx=aiCtx?ctxOfQ(aiCtx.q):APP_INFO+"\n---\n"+retrieve(msg);
   aiMsg("user",esc(msg));
   aiPost({mode:aiCtx?"explain":"ask",msg:msg,ctx:ctx},function(j){
     if(!j||!j.ok)return aiErr(j);
