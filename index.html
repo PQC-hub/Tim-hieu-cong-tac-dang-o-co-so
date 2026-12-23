@@ -213,7 +213,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
 <body>
 <header class="top"><div class="in">
   <button class="logo" id="logoBtn" aria-label="Về trang chủ"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></button>
-  <div class="brand" id="brandBtn"><b>Công tác Đảng ở cơ sở</b><span>Dành cho Bí thư, Phó Bí thư chi bộ thôn, tổ dân phố · v9 · 12/2026</span></div>
+  <div class="brand" id="brandBtn"><b>Công tác Đảng ở cơ sở</b><span>Dành cho Bí thư, Phó Bí thư chi bộ thôn, tổ dân phố</span></div>
   <button class="ibtn dsk" id="homeBtn" title="Trang chủ" aria-label="Trang chủ"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
   <button class="ibtn" id="libBtn" title="Văn bản nguồn" aria-label="Văn bản nguồn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M9 7h6M9 11h6"/></svg></button>
   <button class="ibtn" id="sndBtn" title="Bật/tắt âm thanh" aria-label="Âm thanh">🔊</button>
@@ -377,7 +377,7 @@ function openAI(o){
     aiMsg("ctxbox ctxbox",esc("Câu: "+Q[o.q][1]));
     aiChips([["Giải thích dễ hiểu hơn",function(){aiAsk("Giải thích dễ hiểu hơn cho người làm Bí thư chi bộ thôn.");}],["Cho ví dụ thực tế ở thôn",function(){aiAsk("Cho một ví dụ thực tế ở thôn, tổ dân phố để dễ nhớ.");}],["Vì sao đáp án kia sai?",function(){aiAsk("Vì sao các đáp án còn lại chưa đúng?");}]]);
   }else{
-    sub.textContent="Hỏi đáp nghiệp vụ. AI chỉ trả lời trong phạm vi các câu hỏi và căn cứ có trong app.";
+    sub.textContent="Hỏi đáp nghiệp vụ. AI ưu tiên nội dung trong app, khi cần sẽ tìm thêm trên web.";
     aiMsg("sys","Xin chào! Bạn có thể hỏi về nghiệp vụ chi bộ, hoặc bấm tạo tình huống mới để luyện xử lý.");
     var chips=[["✨ Tình huống mới",function(){aiScenario(0);}]];
     for(var t=1;t<=5;t++)(function(t){chips.push(["TH nội dung "+t,function(){aiScenario(t);}]);})(t);
@@ -405,7 +405,6 @@ function aiAsk(msg){
   if(!STATS_URL)return;
   var ctx=aiCtx?ctxOfQ(aiCtx.q):retrieve(msg);
   aiMsg("user",esc(msg));
-  if(!ctx){aiMsg("ai","Mình chưa tìm thấy nội dung liên quan trong bộ câu hỏi và căn cứ của app, nên chưa thể trả lời chắc chắn. Bạn thử hỏi cụ thể hơn (ví dụ: đảng phí, chuyển sinh hoạt, xếp loại…) hoặc đối chiếu văn bản gốc.<small>Phạm vi: chỉ nội dung có trong app.</small>");return;}
   aiPost({mode:aiCtx?"explain":"ask",msg:msg,ctx:ctx},function(j){
     if(!j||!j.ok)return aiErr(j);
     aiMsg("ai",aiFmt(j.text)+"<small>Do AI tạo, có thể sai. Hãy đối chiếu văn bản nguồn.</small>");
@@ -621,8 +620,8 @@ function statsPage(){
   }else{
     g.innerHTML='<div class="card">Đang tải số liệu chung…</div>';
     fetch(STATS_URL+"?action=summary").then(function(r){return r.json();}).then(function(d){
-      var fin=d.finished||0;var o='<h3 class="sec">Toàn bộ người học</h3><div class="kpis">'+kpi(d.users,"người truy cập")+kpi(d.learners!=null?d.learners:"–","người đã làm bài")+kpi(d.visits,"lượt mở app")+kpi(d.visitsToday!=null?d.visitsToday:"–","lượt mở hôm nay")+kpi(d.sessions,"lượt bắt đầu làm bài")+kpi(d.finished!=null?d.finished:"–","lượt hoàn thành")+kpi(d.answered,"câu đã trả lời (bài hoàn thành)")+kpi(d.answered?Math.round(d.correct*100/d.answered)+"%":"–","tỷ lệ đúng")+'</div>';
-      if(d.byTopic){o+='<table><tr><th>Nội dung</th><th>Lượt làm</th><th>Tỷ lệ đúng</th></tr>';for(var t=1;t<=6;t++){var x=d.byTopic[t]||{n:0,c:0,a:0};o+='<tr><td>'+TOPICS[t].n+'</td><td>'+x.n+'</td><td>'+(x.a?Math.round(x.c*100/x.a)+"%":"–")+'</td></tr>';}o+='</table>';}
+      var fin=d.finished||0;var o='<h3 class="sec">Toàn bộ người học</h3><div class="kpis">'+kpi(d.users,"người truy cập")+kpi(d.learners!=null?d.learners:"–","người đã làm bài")+kpi(d.visits,"lượt mở app")+kpi(d.visitsToday!=null?d.visitsToday:"–","lượt mở hôm nay")+kpi(d.sessions,"lượt bắt đầu làm bài")+kpi(d.finished!=null?d.finished:"–","lượt hoàn thành")+kpi(d.answered,"lượt trả lời câu hỏi")+kpi(d.answered?Math.round(d.correct*100/d.answered)+"%":"–","tỷ lệ đúng")+'</div>';
+      if(d.byTopic){o+='<h3 class="sec">Theo nội dung (toàn bộ người học)</h3><table><tr><th>Nội dung</th><th>Đúng</th><th>Sai</th><th>Tỷ lệ đúng</th></tr>';for(var t=1;t<=6;t++){var x=d.byTopic[t]||{},k=x.a>0;o+='<tr><td>'+TOPICS[t].n+'</td><td>'+(k?x.c:"–")+'</td><td>'+(k?x.a-x.c:"–")+'</td><td>'+(k?Math.round(x.c*100/x.a)+"%":"–")+'</td></tr>';}o+='</table>';}
       if(d.fb)o+='<h3 class="sec">Đánh giá của người dùng</h3><div class="kpis">'+kpi(d.fb[3]||0,"😊 Tốt")+kpi(d.fb[2]||0,"😐 Trung bình")+kpi(d.fb[1]||0,"☹️ Kém")+'</div>';
       g.innerHTML=o;
     }).catch(function(){g.innerHTML='<div class="card">Chưa tải được số liệu chung (kiểm tra địa chỉ STATS_URL hoặc kết nối mạng).</div>';});
