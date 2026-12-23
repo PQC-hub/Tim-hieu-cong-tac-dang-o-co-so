@@ -560,6 +560,7 @@ function answer(i,o,btns,opts){
   btns.forEach(function(b,k){b.disabled=true;if(opts[k].ok)b.classList.add("ok");});
   var gain=0;
   LOCAL.answered++;if(o.ok)LOCAL.correct++;saveLocal();
+  track("answer",{t:Q[i][0],n:1,c:o.ok?1:0});
   if(o.ok){
     score++;streak++;S[i]="c";gain=10+Math.min(streak-1,5)*2;XP.xp+=gain;sessXP+=gain;
     if(streak>XP.best)XP.best=streak;
