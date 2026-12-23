@@ -494,15 +494,14 @@ function home(){
   }
   h+='</div><button class="cta" id="bLib2"><span class="tile">'+SVG.book+'</span><span><b>Văn bản nguồn</b><span>25 đường dẫn tới văn bản gốc trong Cẩm nang — mở bất cứ lúc nào, kể cả khi đang làm bài.</span></span></button>';
   h+='<button class="cta" id="bAI2"><span class="tile">🤖</span><span><b>Trợ lý AI</b><span>Hỏi đáp nghiệp vụ và tạo tình huống mới để luyện xử lý. AI chỉ dựa trên nội dung trong app.</span></span></button>';
-  h+='<div class="row"><button class="btn small" id="bReset">Xóa tiến độ</button></div>';
+  
   render(h);
   document.getElementById("cShuf").onchange=function(){shuffleQ=this.checked;};
   document.getElementById("bAll").onclick=function(){SFX.click();start(idsOf(),"Toàn bộ");};
   document.getElementById("bWrong").onclick=function(){SFX.click();start(wrongIds(),"Câu sai");};
   document.getElementById("bLib2").onclick=function(){SFX.open();openLib(null);};
   document.getElementById("bAI2").onclick=function(){SFX.open();openAI({});};
-  document.getElementById("bReset").onclick=function(){if(confirm("Xóa toàn bộ tiến độ và điểm đã lưu trên máy này?")){S={};XP={xp:0,best:0};save();home();}};
-  Array.prototype.forEach.call(document.querySelectorAll(".topic"),function(b){
+    Array.prototype.forEach.call(document.querySelectorAll(".topic"),function(b){
     b.onclick=function(){SFX.click();var t=+b.getAttribute("data-t");start(idsOf(t),TOPICS[t].n,t);};
   });
 }
@@ -612,7 +611,9 @@ function statsPage(){
   h+='<h3 class="sec">Theo nội dung (trên thiết bị này)</h3><table><tr><th>Nội dung</th><th>Đúng</th><th>Sai</th><th>Chưa làm</th></tr>';
   for(var t=1;t<=6;t++){var s=stat(idsOf(t));h+='<tr><td>'+TOPICS[t].n+'</td><td>'+s.c+'</td><td>'+s.w+'</td><td>'+(s.n-s.c-s.w)+'</td></tr>';}
   h+='</table>';
+  h+='<div class="row" style="justify-content:center;margin-top:14px"><button class="btn small" id="bReset">Xóa tiến độ (trên máy này)</button></div>';
   render(h);
+  document.getElementById("bReset").onclick=function(){if(confirm("Xóa toàn bộ tiến độ và điểm đã lưu trên máy này?")){S={};XP={xp:0,best:0};save();LOCAL.sessions=0;LOCAL.answered=0;LOCAL.correct=0;saveLocal();statsPage();}};
   var g=document.getElementById("sglobal");
   if(!STATS_URL){
     g.innerHTML='<div class="card"><b>Thống kê chung chưa được bật.</b><br><span class="sub">Hiện app chỉ đếm trên thiết bị này. Để theo dõi tổng số người và lượt học của tất cả mọi người, cần gắn Google Apps Script rồi dán địa chỉ vào biến STATS_URL trong app.</span></div>';
