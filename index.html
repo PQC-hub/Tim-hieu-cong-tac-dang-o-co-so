@@ -666,5 +666,31 @@ function numbers(){
 })();
 home();
 </script>
+<script>
+(function(){
+  function sent(el,msg){el.textContent=msg;}
+  function addFb(){
+    var v=app.querySelector(".view");
+    if(!v||v.querySelector("#fbk")||!v.querySelector(".hero,.card.res"))return;
+    var c=document.createElement("div");c.id="fbk";c.className="card";c.style.cssText="margin-top:16px;text-align:center";
+    c.innerHTML='<b>Bạn thấy app này thế nào?</b><div style="display:flex;gap:8px;margin:10px 0">'+
+      [["😊","Tốt",3],["😐","Trung bình",2],["☹️","Kém",1]].map(function(x){return '<button class="btn small" data-r="'+x[2]+'" style="flex:1;flex-direction:column;align-items:center"><span style="font-size:28px">'+x[0]+'</span><br>'+x[1]+'</button>';}).join("")+
+      '</div><textarea rows="3" maxlength="500" placeholder="Ý kiến khác (không nhập họ tên, số điện thoại, nội dung mật)" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;background:transparent;color:inherit;border:1px solid #8886"></textarea>'+
+      '<p><button class="btn small" id="fbSend">Gửi ý kiến</button></p><div id="fbMsg" role="status"></div>';
+    v.appendChild(c);
+    var msg=c.querySelector("#fbMsg"),ta=c.querySelector("textarea"),rs=c.querySelectorAll("[data-r]");
+    function mark(r){rs.forEach(function(b){var on=b.getAttribute("data-r")==r;b.style.outline=on?"3px solid #d99a1e":"";b.setAttribute("aria-pressed",on);});}
+    try{mark(localStorage.getItem("ontap_fb"));}catch(e){}
+    rs.forEach(function(b){b.onclick=function(){var r=+b.getAttribute("data-r");mark(r);try{localStorage.setItem("ontap_fb",r);}catch(e){}track("feedback",{n:r});sent(msg,"Cảm ơn bạn đã đánh giá!");};});
+    c.querySelector("#fbSend").onclick=function(){
+      var s=ta.value.trim();if(!s){sent(msg,"Bạn chưa nhập ý kiến.");return;}
+      if(/^[=+\-@]/.test(s))s="• "+s;
+      track("feedback",{label:s,n:0});ta.value="";sent(msg,"Đã gửi ý kiến. Cảm ơn bạn!");
+    };
+  }
+  new MutationObserver(addFb).observe(app,{childList:true});
+  addFb();
+})();
+</script>
 </body>
 </html>
