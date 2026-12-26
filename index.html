@@ -215,6 +215,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
 .lb-form input{flex:1 1 170px;min-width:0;padding:10px 13px;border:2px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font:inherit}
 .lb-form input:focus{outline:none;border-color:var(--red)}
 .lb-badge{display:inline-block;padding:7px 12px;border-radius:12px;background:var(--note);border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));font-size:14px;margin:4px 0 10px}
+.rpbox{margin-top:10px}.rpbox textarea{width:100%;box-sizing:border-box;min-height:86px;padding:10px 13px;border:2px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
 tr.lb-me td{background:color-mix(in srgb,var(--gold) 18%,transparent);font-weight:700}
 </style>
 </head>
@@ -618,7 +619,7 @@ function showQ(){
     showFb(i,H.opts[H.pick].ok);
   }
   setKey(function(e){
-    if(libOpen||aiOpen)return;
+    if(libOpen||aiOpen||(e.target&&/^(TEXTAREA|INPUT)$/.test(e.target.tagName)))return;
     var n=parseInt(e.key,10);
     if(!locked&&n>=1&&n<=4&&btns[n-1])btns[n-1].click();
     else if(e.key==="ArrowLeft"){document.getElementById("bPrev").click();}
@@ -627,9 +628,38 @@ function showQ(){
 }
 function showFb(i,ok){
   var tp=Q[i][0],fb=document.getElementById("fb");
-  fb.innerHTML='<div class="exp"><b>'+(ok?'✔ Chính xác!':'✘ Chưa đúng.')+'</b> '+esc(Q[i][3])+'</div><div class="row"><button class="btn small" id="bSrc">'+SVG.book+' Văn bản nguồn</button><button class="btn small aibtn" id="bAI">🤖 Hỏi AI</button></div>';
+  fb.innerHTML='<div class="exp"><b>'+(ok?'✔ Chính xác!':'✘ Chưa đúng.')+'</b> '+esc(Q[i][3])+'</div><div class="row"><button class="btn small" id="bSrc">'+SVG.book+' Văn bản nguồn</button><button class="btn small aibtn" id="bAI">🤖 Hỏi AI</button><button class="btn small" id="bRp">⚠️ Báo sai</button></div><div id="rpBox" class="rpbox"></div>';
+  reportUI(i);
   document.getElementById("bSrc").onclick=function(){SFX.open();openLibDocs(Q[i][4],tp);};
   document.getElementById("bAI").onclick=function(){SFX.open();openAI({q:i});};
+}
+/* ---------- báo câu sai để tác giả xem lại ---------- */
+var REPORTED={};
+function reportUI(i){
+  var btn=document.getElementById("bRp"),box=document.getElementById("rpBox"),id=Q[i][5];
+  if(!STATS_URL){btn.remove();return;}
+  if(REPORTED[id]){btn.textContent="✔ Đã báo";btn.disabled=true;return;}
+  btn.onclick=function(){
+    SFX.click();
+    if(box.innerHTML){box.innerHTML="";return;}
+    box.innerHTML='<textarea id="rpNote" maxlength="800" placeholder="Theo bạn câu này sai ở đâu? Đáp án đúng là gì, căn cứ văn bản nào (nếu biết)?"></textarea><div class="row"><button class="btn primary small" id="rpSend">Gửi báo sai</button><button class="btn small" id="rpCancel">Hủy</button></div><div class="sub" id="rpMsg">Không cần ghi họ tên, số điện thoại. Tác giả sẽ xem và sửa nếu báo đúng.</div>';
+    var ta=document.getElementById("rpNote"),msg=document.getElementById("rpMsg"),send=document.getElementById("rpSend");
+    document.getElementById("rpCancel").onclick=function(){box.innerHTML="";};
+    send.onclick=function(){
+      var note=ta.value.trim();
+      if(note.length<10){msg.textContent="Bạn ghi rõ hơn một chút (ít nhất 10 ký tự) nhé.";ta.focus();return;}
+      send.disabled=true;msg.textContent="Đang gửi…";
+      var H=hist[i];
+      fetch(STATS_URL,{method:"POST",body:JSON.stringify({action:"report",uid:UID,qid:id,q:Q[i][1],ans:Q[i][2][0],pick:H?H.opts[H.pick].t:"",note:note})})
+        .then(function(r){return r.json();})
+        .then(function(j){
+          if(j&&j.ok){REPORTED[id]=1;box.innerHTML='<div class="sub">Đã gửi. Cảm ơn bạn đã giúp ứng dụng hoàn thiện!</div>';btn.textContent="✔ Đã báo";btn.disabled=true;}
+          else{send.disabled=false;msg.textContent=(j&&j.error==="limit")?"Bạn đã gửi nhiều báo cáo, vui lòng thử lại sau.":"Chưa gửi được, vui lòng thử lại sau.";}
+        })
+        .catch(function(){send.disabled=false;msg.textContent="Chưa gửi được, hãy kiểm tra mạng rồi thử lại.";});
+    };
+    ta.focus();box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
 }
 function answer(i,o,btns,opts){
   if(locked)return;locked=true;
