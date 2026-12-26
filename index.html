@@ -642,7 +642,7 @@ function reportUI(i){
   btn.onclick=function(){
     SFX.click();
     if(box.innerHTML){box.innerHTML="";return;}
-    box.innerHTML='<textarea id="rpNote" maxlength="800" placeholder="Theo bạn câu này sai ở đâu? Đáp án đúng là gì, căn cứ văn bản nào (nếu biết)?"></textarea><div class="row"><button class="btn primary small" id="rpSend">Gửi báo sai</button><button class="btn small" id="rpCancel">Hủy</button></div><div class="sub" id="rpMsg">Không cần ghi họ tên, số điện thoại. Tác giả sẽ xem và sửa nếu báo đúng.</div>';
+    box.innerHTML='<textarea id="rpNote" maxlength="800" placeholder="Theo bạn câu này sai ở đâu? Đáp án đúng là gì, căn cứ văn bản nào (nếu biết)?"></textarea><div class="row"><button class="btn primary small" id="rpSend">Gửi báo sai</button><button class="btn small" id="rpCancel">Hủy</button></div><div class="sub" id="rpMsg">Không cần ghi họ tên, số điện thoại. Tác giả sẽ rà soát lại và sửa sai. Cám ơn bạn đã góp ý!</div>';
     var ta=document.getElementById("rpNote"),msg=document.getElementById("rpMsg"),send=document.getElementById("rpSend");
     document.getElementById("rpCancel").onclick=function(){box.innerHTML="";};
     send.onclick=function(){
