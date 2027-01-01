@@ -483,17 +483,9 @@ body:has(#zaloDialog[open]){overflow:hidden}
 .zalo-head{display:flex;align-items:center;gap:11px;margin-bottom:16px}
 #zaloTitle{margin:0;font-size:20px;line-height:1.25;font-weight:730;letter-spacing:-.02em}
 #zaloClose{margin-left:auto;display:grid;place-items:center;background:var(--bg);color:var(--ink);width:40px;height:40px;border:0;border-radius:50%;flex:none;cursor:pointer;font-size:21px}
-#zaloMode{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--bg);padding:4px;border-radius:12px;margin-bottom:13px}
-#zaloMode button{display:block;border:1px solid transparent;font:inherit;font-size:14px;font-weight:650;line-height:1.25;cursor:pointer;color:var(--muted);padding:8px 4px;min-height:41px;background:none;border-radius:9px}
-#zaloMode button[aria-pressed="true"]{color:var(--z-blue);background:var(--card);border-color:var(--line);box-shadow:var(--sh2)}
-#zaloIdentity{display:block;font-size:14px;font-weight:620}
-#zaloIdentity small{font-size:14px;color:var(--muted);font-weight:400}
-#zaloName{width:100%;margin:5px 0 13px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:43px;font:inherit;font-size:16px;font-weight:400;border-radius:10px;padding:8px 11px}
-#zaloText{display:block;resize:vertical;min-height:115px;max-height:43vh;max-height:43dvh;font:inherit;font-size:16px;line-height:1.46;color:var(--ink);padding:13px 14px;overflow-wrap:anywhere;word-break:break-word;background:color-mix(in srgb,var(--card) 91%,#479fff);width:100%;border:1px solid color-mix(in srgb,var(--line) 62%,#72a9ed);border-radius:14px;user-select:text;-webkit-user-select:text}
 .zalo-actions{display:flex;gap:9px;margin-top:14px}
 .zalo-actions .btn{font-size:15px;line-height:1.25;padding:11px 13px;min-height:46px;justify-content:center}
-#zaloSend{flex:1}
-#zaloCopy{flex:none}
+#zaloSend,#zaloDownload{flex:1;justify-content:center;text-decoration:none}
 #zaloHelp{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
 
 @media(max-width:560px){.lb-share{gap:10px}.lb-share .zalo-button,.res .zalo-button{width:100%}.zalo-body{padding:16px}.zalo-actions .btn{padding:11px 10px}}
@@ -502,13 +494,9 @@ body:has(#zaloDialog[open]){overflow:hidden}
 .zalo-group{display:inline-flex;align-items:stretch;max-width:100%;min-width:0;gap:6px;vertical-align:middle}
 .res .zalo-group{margin-top:16px}
 .zalo-group .btn.zalo-button{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
-.zalo-group .zMore,.zalo-home .zMore{display:grid;place-items:center;flex:0 0 44px;min-width:44px;min-height:44px;color:var(--muted);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:22px}
-.zalo-group .zMore:hover,.zalo-home .zMore:hover{color:var(--z-active,#1474d2);border-color:#478dde}
 .zalo-home{position:relative;min-width:0}
-.zalo-home .zMore{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent}
-.zalo-home #bZalo{min-height:70px;height:100%;padding-right:54px}
+.zalo-home #bZalo{min-height:70px;height:100%;width:100%;padding-right:14px}
 .zalo-home #bZalo:hover{transform:none}
-#zaloCopy{flex:1}
 #zaloDialog .zalo-actions .btn{min-width:0}
 #zaloDialog .zalo-actions .btn svg{flex:none}
 @media(max-width:560px){.zalo-group{width:100%}.lb-share .zalo-group .zalo-button,.res .zalo-group .zalo-button{width:auto}}
@@ -517,10 +505,8 @@ body:has(#zaloDialog[open]){overflow:hidden}
 /* Thiệp QR tự chứa; không gửi URL dài khi chia sẻ ảnh. */
 .zalo-card{margin:0 auto 8px;width:min(100%,320px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbf8f2}
 .zalo-card img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
-#zaloCardActions{margin-top:8px}
-#zaloCardActions .btn{flex:1;min-width:0;font-weight:620;font-size:13px;text-decoration:none;display:flex;justify-content:center;align-items:center;text-align:center}
 #zaloDialog .zalo-secondary .btn{min-height:40px}
-@media(max-width:380px){#zaloCardActions{flex-direction:row}#zaloCardActions .btn{padding:8px 5px;font-size:12px}}
+
 
 /* Embedded Invitational Sans: subset of Noto Sans. Copyright 2010, 2012–2020 Google Inc.; 2015–2020 Google LLC. SIL Open Font License 1.1.
 License: OFL-1.1
@@ -650,8 +636,6 @@ License: OFL-1.1
 .qwrap .cmp-hint,.qwrap .cmp-score{font-size:15px;line-height:1.45}
 .qwrap .cmp-details{font-size:16px;line-height:1.55;overflow-wrap:anywhere}
 .qwrap .cmp-multi .cmp-note{font-size:14px}
-.zalo-personal{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:var(--muted);margin:8px 0 12px;cursor:pointer}
-.zalo-personal input{accent-color:var(--red);width:18px;height:18px}
 @media(max-width:560px){.qwrap .q{font-size:23px;line-height:1.47}.qwrap .opt{font-size:18px;line-height:1.5;padding:13px 10px}.qwrap .exp{font-size:17px}.qwrap .cmp-details{font-size:16px}}
 </style>
 </head>
@@ -683,23 +667,10 @@ License: OFL-1.1
       <h2 id="zaloTitle">Chia sẻ qua Zalo</h2>
       <button type="button" id="zaloClose" aria-label="Đóng cửa sổ chia sẻ" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <div id="zaloMode" role="group" aria-label="Nội dung tin nhắn">
-      <button type="button" id="zaloWith" aria-pressed="true">Tin kết quả và lời mời</button>
-      <button type="button" id="zaloOnly" aria-pressed="false">Thiệp mời</button>
-    </div>
-    <label id="zaloIdentity" for="zaloName">Tên hiển thị <small>(không bắt buộc)</small>
-      <input id="zaloName" type="text" maxlength="24" autocomplete="off" placeholder="Tên hoặc biệt danh">
-    </label>
-    <figure id="zaloCard" class="zalo-card" hidden><img id="zaloCardImg" alt="Thiệp mời cùng chơi Tìm hiểu nghiệp vụ công tác Đảng ở cơ sở, có mã QR mở ứng dụng" width="1086" height="1448"></figure>
-    <label class="zalo-personal" id="zaloPersonal" hidden><input id="zaloShowPersonal" type="checkbox" checked> Hiện thành tích cá nhân trên thiệp</label>
-    <textarea id="zaloText" readonly aria-label="Xem trước tin nhắn" rows="6"></textarea>
+    <figure id="zaloCard" class="zalo-card" hidden><img id="zaloCardImg" alt="Thiệp mời có mã QR mở ứng dụng" width="1086" height="1448"></figure>
     <div class="zalo-actions">
-      <button type="button" id="zaloSend" class="btn zalo-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 8L21 3Zm-11 10L21 3"/></svg><span id="zaloAction">Gửi qua Zalo</span></button>
-      <button type="button" id="zaloCopy" class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span id="zaloCopyLabel">Sao chép</span></button>
-    </div>
-    <div id="zaloCardActions" class="zalo-actions zalo-secondary" hidden>
-      <a id="zaloDownload" class="btn" download="Thiep-moi-Zalo-V2027.png" href="#">Tải ảnh thiệp</a>
-      <button type="button" id="zaloLink" class="btn">Gửi đường dẫn</button>
+      <button type="button" id="zaloSend" class="btn zalo-button" hidden>Chia sẻ qua Zalo</button>
+      <a id="zaloDownload" class="btn zalo-button" download="Thiep-moi-Zalo-V2027.png" hidden>Lưu ảnh thiệp</a>
     </div>
     <p id="zaloHelp" aria-live="polite"></p>
   </div>
@@ -1106,7 +1077,7 @@ var ZaloGame=(function(){
   "use strict";
   var title="Tìm hiểu nghiệp vụ công tác Đảng ở cơ sở";
   function el(id){return document.getElementById("zalo"+id);}
-  var dialog=el("Dialog"),preview=el("Text"),nameField=el("Name"),send=el("Send"),copy=el("Copy");
+  var dialog=el("Dialog"),send=el("Send");
   var help=el("Help"),state=null;
   function clean(s){return String(s||"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g," ").replace(/\s+/g," ").trim().slice(0,24);}
   function count(v){
@@ -1120,34 +1091,6 @@ var ZaloGame=(function(){
     var r=count(me.r),total=count(lb.total),c=count(me.c),n=count(me.n),xp=count(me.xp);
     if(!r||!total||r>total||c===null||!n||c>n||xp===null)return null;
     return {r:r,total:total,c:c,n:n,xp:xp,name:clean(me.name)};
-  }
-  function message(s,name){
-    var link="\n\n"+GAME_URL;
-    if(!s.withResult)return 'Mời bạn cùng chơi “'+title+'”!\n\nChọn một trong '+Object.keys(TOPICS).length+' chuyên đề, thử sức với các câu trắc nghiệm và xem lời giải kèm văn bản gốc.'+link;
-    var lines=[title,""],rank=s.rank,round=s.round,data=rank||s.local;
-    var person=clean(name);
-    if(person)lines.push("Người chơi · "+person);
-    if(round&&round.answered){
-      lines.push(round.label+" · Đúng "+round.correct+"/"+round.answered+" câu đã trả lời"+(round.left?" (còn "+round.left+" câu chưa làm)":"")+".");
-    }
-    if(rank)lines.push("🏆 Xếp thứ "+rank.r+" trong "+rank.total+" người chơi.");
-    if(rank||!round||!round.answered){
-      lines.push((round&&round.answered?"Toàn bộ · Đúng ":"Đúng ")+data.c+"/"+data.n+" câu · "+data.xp+" điểm tích lũy.");
-    }else{
-      lines.push("Lượt này +"+round.gain+" điểm · Tổng cộng "+data.xp+" điểm.");
-    }
-    lines.push("","Mời bạn cùng chơi! Thử xem ai trả lời đúng nhiều hơn nhé.");
-    return lines.join("\n")+link;
-  }
-  // Một đoạn văn bản duy nhất để ứng dụng nhận giữ cả điểm lẫn liên kết.
-  function shareData(text){
-    if(typeof navigator.share!=="function")return null;
-    var one={text:text};
-    try{
-      if(typeof navigator.canShare!=="function"||navigator.canShare(one))return one;
-      var pair={text:text.slice(0,-GAME_URL.length).trim(),url:GAME_URL};
-      return navigator.canShare(pair)?pair:null;
-    }catch(e){return null;}
   }
   // Dữ liệu thiệp chỉ lấy từ tiến độ hiện tại và API tổng hợp sẵn có; không ghi kết quả.
   var template=new Image(),templateReady=false,templateFailed=false,summaryCache=null,summaryPending=null;
@@ -1189,7 +1132,7 @@ var ZaloGame=(function(){
   function fmt(v){return v===null||v===undefined?"—":vnNum.format(v);}
   function makeCard(s){
     if(!templateReady)return null;
-    var snap=s.summary||null,key=[s.showPersonal,s.local.c,s.local.n,s.local.xp,snap?snap.time:"none",s.loadingSummary].join("|");
+    var snap=s.summary||null,key=[s.showPersonal,s.local.c,s.local.n,s.local.xp,s.meta,snap?snap.time:"none",s.loadingSummary].join("|");
     if(s.card&&s.card.key===key)return s.card;
     try{
       var cv=document.createElement("canvas");cv.width=1086;cv.height=1448;
@@ -1209,8 +1152,10 @@ var ZaloGame=(function(){
         ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=2;ctx.strokeStyle=stroke;ctx.stroke();}
       }
       function rule(x1,x2,y){ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.strokeStyle="#d2a34b";ctx.lineWidth=3;ctx.stroke();}
-      rule(172,295,495);rule(791,914,495);
-      text(s.showPersonal?"THÀNH TÍCH CỦA TÔI":"CÙNG HỌC – CÙNG TIẾN BỘ",543,495,36,true,red,550);
+      var headingY=s.meta?480:495;
+      rule(172,295,headingY);rule(791,914,headingY);
+      text("THÀNH TÍCH CỦA TÔI",543,headingY,36,true,red,550);
+      if(s.meta)text(s.meta,543,514,23,false,ink,900);
       rr(78,531,440,93,20,"#99151d");rr(568,531,440,93,20,"#99151d");
       if(s.showPersonal){
         text(fmt(s.local.c)+"/"+fmt(s.local.n)+" câu đúng",298,579,48,true,gold,398);
@@ -1241,7 +1186,7 @@ var ZaloGame=(function(){
     }catch(e){return null;}
   }
   function inviteData(s){
-    if(s.loadingSummary||typeof navigator.share!=="function"||typeof navigator.canShare!=="function"||typeof File!=="function")return null;
+    if(typeof navigator.share!=="function"||typeof File!=="function")return null;
     try{
       var card=makeCard(s);if(!card)return null;
       if(!card.file){
@@ -1249,21 +1194,9 @@ var ZaloGame=(function(){
         for(var i=0;i<bytes.length;i++)array[i]=bytes.charCodeAt(i);
         card.file=new File([array],"Thiep-moi-Zalo-V2027.png",{type:"image/png"});
       }
-      var payload={files:[card.file]};return navigator.canShare(payload)?payload:null;
+      var payload={files:[card.file]};return (typeof navigator.canShare!=="function"||navigator.canShare(payload))?payload:null;
     }catch(e){return null;}
   }
-  function beginSummary(s){
-    if(s.summaryRequested)return;
-    s.summaryRequested=true;
-    s.summary=freshSummary()||summaryCache;
-    if(freshSummary()){s.loadingSummary=false;return;}
-    s.loadingSummary=true;
-    loadSummary().then(function(v){
-      s.summary=v;s.loadingSummary=false;
-      if(state===s&&dialog.open)update();
-    });
-  }
-  function inviteLinkText(){return 'Mời bạn cùng chơi “'+title+'”!\n'+GAME_URL;}
   var cached=null,active=false;
   function remember(lb){cached={rank:rankOf(lb),time:Date.now()};}
   function matching(local){
@@ -1271,56 +1204,43 @@ var ZaloGame=(function(){
     var rank=cached.rank;
     return rank&&rank.n===local.n&&rank.c===local.c&&rank.xp===local.xp&&rank.name===clean(NICK)?rank:null;
   }
+  // Chuẩn bị số liệu nền trước khi người dùng chạm. Không chờ mạng trong lần chạm.
+  function warm(){
+    if(!freshSummary())loadSummary().then(function(){
+      if(state&&dialog.open){state.summary=summaryCache;update();}
+    });
+  }
   function snapshot(opt){
     var local=stat(idsOf());local.xp=XP.xp;
-    var rank=opt.lb?rankOf(opt.lb):matching(local);
-    var has=!!(rank||local.c+local.w||(opt.round&&opt.round.answered));
-    return {local:local,round:opt.round,rank:rank,hasResult:has,withResult:has&&!opt.invite,
-      name:clean(opt.name!=null?opt.name:rank?rank.name:NICK),fallback:false,showPersonal:true,summary:freshSummary(),loadingSummary:false};
+    var rank=opt.lb?rankOf(opt.lb):matching(local),round=opt.round;
+    var meta=[];
+    if(rank)meta.push("Hạng đã lưu: "+fmt(rank.r)+"/"+fmt(rank.total));
+    if(round&&count(round.answered)>0&&count(round.correct)!==null&&round.correct<=round.answered)
+      meta.push("Lượt này: "+fmt(round.correct)+"/"+fmt(round.answered)+" câu");
+    return {local:local,meta:meta.join(" · "),summary:summaryCache,showPersonal:true,loadingSummary:false};
   }
   function update(){
-    var s=state;
-    if(!s)return;
-    var isCard=!s.withResult;
-    el("Mode").hidden=!s.hasResult;
-    el("With").setAttribute("aria-pressed",String(s.withResult));
-    el("Only").setAttribute("aria-pressed",String(isCard));
-    el("Identity").hidden=isCard;
-    el("Title").textContent=isCard?"Thiệp mời bạn chơi":"Chia sẻ kết quả qua Zalo";
-    if(isCard){
-      beginSummary(s);
-      var card=makeCard(s);
-      if(card)el("CardImg").src=card.url;
-      else el("CardImg").removeAttribute("src");
-      if(card&&!s.loadingSummary){el("Download").href=card.url;el("Download").hidden=false;}
-      else{el("Download").removeAttribute("href");el("Download").hidden=true;}
-    }
-    el("Card").hidden=!isCard||!templateReady||!s.card;
-    el("Personal").hidden=!isCard;
-    el("ShowPersonal").checked=s.showPersonal;
-    el("CardActions").hidden=!isCard;
-    el("Link").hidden=!!s.textFallback||!shareData(inviteLinkText());
-    preview.hidden=isCard;
-    preview.value=isCard?GAME_URL:message(s,nameField.value);
-    if(!isCard){
-      preview.style.height="auto";
-      preview.style.height=(preview.scrollHeight+3)+"px";
-      preview.scrollTop=0;
-    }
-    send.hidden=isCard?(!!s.cardFallback||!inviteData(s)):(!!s.textFallback||!shareData(preview.value));
-    el("Action").textContent=isCard?"Gửi thiệp qua Zalo":"Gửi qua Zalo";
-    el("CopyLabel").textContent=isCard?"Sao chép link":(send.hidden?"Sao chép tin nhắn":"Sao chép");
-    if(isCard&&(s.loadingSummary||(!templateReady&&!templateFailed))){
-      help.textContent="Đang chuẩn bị thiệp và lấy thống kê chung… Bạn vẫn có thể sao chép hoặc gửi đường dẫn.";
+    var s=state;if(!s)return;
+    var card=makeCard(s);
+    el("Card").hidden=!card;
+    send.hidden=true;
+    el("Download").hidden=true;
+    if(!card){
+      help.textContent=templateFailed?"Thiết bị này chưa tạo được thiệp. Hãy thử mở bằng Safari hoặc Chrome.":"Đang chuẩn bị thiệp…";
+      if(templateReady)help.textContent="Chưa tạo được thiệp trên thiết bị này. Hãy thử mở bằng Safari hoặc Chrome.";
       return;
     }
-    if(isCard&&!s.card){help.textContent="Chưa tạo được ảnh thiệp trên thiết bị này. Bạn có thể gửi đường dẫn hoặc sao chép link.";return;}
-    help.textContent=isCard?(send.hidden?"Tải hoặc nhấn giữ ảnh thiệp để lưu, sau đó đính kèm ảnh trong Zalo. Cũng có thể sao chép đường dẫn.":"Chọn Zalo trong bảng chia sẻ của máy, rồi chọn bạn hoặc nhóm."):(send.hidden?"Máy này chưa mở được bảng chia sẻ. Bạn có thể sao chép tin nhắn rồi dán vào Zalo.":"Chọn người nhận được gợi ý hoặc chọn Zalo để tìm bạn và nhóm.");
+    el("CardImg").src=card.url;
+    if(!s.cardFallback&&inviteData(s)){
+      send.hidden=false;send.disabled=active;
+      help.textContent="Chọn Zalo, sau đó chọn bạn hoặc nhóm.";
+    }else{
+      el("Download").href=card.url;el("Download").hidden=false;
+      help.textContent="Trình duyệt chưa hỗ trợ gửi ảnh trực tiếp. Lưu hoặc nhấn giữ ảnh thiệp, rồi gửi trong Zalo.";
+    }
   }
   function open(s){
     state=s;
-    nameField.value=s.name;
-    send.disabled=copy.disabled=false;
     if(!dialog.open){
       if(typeof dialog.showModal==="function")dialog.showModal();
       else dialog.setAttribute("open","");
@@ -1332,17 +1252,12 @@ var ZaloGame=(function(){
     if(typeof dialog.close==="function")dialog.close();
     else dialog.removeAttribute("open");
   }
-  // Gọi thẳng trong lần chạm, không chờ mạng hoặc sao chép trước khi mở bảng của máy.
-  function launch(s,fromPanel,forceText){
+  // Chia sẻ trực tiếp tệp ảnh trong thao tác chạm, không gửi URL hoặc menu trung gian.
+  function launch(s,fromPanel){
     if(active)return;
-    var useCard=!s.withResult&&!forceText;
-    var text=s.withResult?(fromPanel?preview.value:message(s,s.name)):inviteLinkText();
-    if(useCard&&!s.summaryRequested){
-      beginSummary(s);
-      if(s.loadingSummary||!templateReady){open(s);return;}
-    }
-    var payload=useCard?inviteData(s):shareData(text);
-    if(!payload){if(useCard)s.cardFallback=true;else s.textFallback=true;open(s);return;}
+    if(!fromPanel)warm();
+    var payload=inviteData(s);
+    if(!payload){open(s);return;}
     active=true;
     var task;
     try{task=navigator.share(payload);}
@@ -1353,46 +1268,27 @@ var ZaloGame=(function(){
     },failed);
     function failed(err){
       active=false;
-      if(err&&err.name==="AbortError")return;
+      if(err&&err.name==="AbortError"){if(fromPanel&&state===s)update();return;}
       if(fromPanel&&state!==s)return;
-      if(useCard)s.cardFallback=true;else s.textFallback=true;
-      open(s);
+      // Không chuyển sang gửi tin nhắn dạng link dài khi chia sẻ ảnh thất bại.
+      s.cardFallback=true;open(s);
     }
   }
   function bind(id,getOptions){
-    var primary=document.getElementById(id),more=document.getElementById(id+"More");
+    var primary=document.getElementById(id);
+    if(!primary)return;
     primary.onclick=function(){launch(snapshot(getOptions()),false);};
-    more.onclick=function(){open(snapshot(getOptions()));};
+    // Màn hình thống kê vốn tải số liệu riêng; trang chủ/bài kết quả chuẩn bị trước.
+    if(id==="bZalo"||id==="resultZalo")warm();
   }
-  function selectText(){
-    preview.hidden=false;preview.focus();preview.select();preview.setSelectionRange(0,preview.value.length);
-  }
-  async function copyMessage(){
-    var s=state,text=preview.value,ok=false;
-    if(!s)return;
-    try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);ok=true;}}catch(e){}
-    if(s!==state||text!==preview.value)return;
-    if(!ok){selectText();try{ok=!!document.execCommand("copy");}catch(e){}}
-    help.textContent=ok?(s.withResult?"Đã sao chép. Bạn có thể dán tin nhắn vào cuộc trò chuyện Zalo.":"Đã sao chép đường dẫn. Bạn có thể dán vào Zalo để người nhận mở trực tiếp."):"Nhấn giữ phần đã chọn hoặc bấm Ctrl+C để sao chép, rồi dán vào Zalo.";
-    if(ok&&!s.withResult)preview.hidden=true;
-  }
-  el("With").onclick=function(){state.withResult=true;update();};
-  el("Only").onclick=function(){if(state){state.withResult=false;update();}};
-  el("ShowPersonal").onchange=function(){if(state){state.showPersonal=this.checked;update();}};
-  nameField.oninput=update;
   el("Close").onclick=close;
-  dialog.onclose=function(){if(!dialog.open){state=null;nameField.value=preview.value="";}};
+  dialog.onclose=function(){if(!dialog.open)state=null;};
   dialog.onclick=function(e){if(e.target===dialog)close();};
   send.onclick=function(){if(state)launch(state,true);};
-  copy.onclick=copyMessage;
-  el("Link").onclick=function(){if(state)launch(state,true,true);};
   return {bind:bind,remember:remember,rememberSummary:rememberSummary};
 })();
-function zaloMore(id){
-  return '<button type="button" class="zMore" id="'+id+'More" aria-label="Tùy chọn chia sẻ Zalo" title="Xem trước, đổi tên hoặc sao chép" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>';
-}
-function zaloButton(id,label){
-  return '<span class="zalo-group"><button type="button" class="btn zalo-button" id="'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.7"/><circle cx="18" cy="5" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M7.4 10.7 15.6 6.3M7.4 13.3l8.2 4.4"/></svg>'+label+'</button>'+zaloMore(id)+'</span>';
+function zaloButton(id){
+  return '<span class="zalo-group"><button type="button" class="btn zalo-button" id="'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.7"/><circle cx="18" cy="5" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M7.4 10.7 15.6 6.3M7.4 13.3l8.2 4.4"/></svg>Chia sẻ qua Zalo</button></span>';
 }
 
 /* ---- trang chủ ---- */
@@ -1413,14 +1309,14 @@ function home(){
     h+='<button class="topic" data-t="'+t+'" style="--c1:'+HUE[t][0]+';--c2:'+HUE[t][1]+';animation-delay:'+(t*70)+'ms"><span class="tile">'+ICON[t]+'</span><span class="bd"><b>'+TOPICS[t].n+'</b><span class="t">'+esc(TOPICS[t].t)+'</span><small>'+s.n+' câu · đúng '+s.c+(s.w?' · sai '+s.w:'')+' · '+p+'%</small><div class="meter"><i style="width:'+p+'%"></i></div></span></button>';
   }
   h+='</div><h3 class="sec">Công cụ hỗ trợ</h3><div class="utilities">';
-  h+='<button class="cta" id="bAI2"><span class="tile"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M12 3v3M7 11h.01M17 11h.01M9 15h6M2 10v4m20-4v4"/></svg></span><span><b>Trợ lý AI</b><span>Giải thích, hỏi đáp, luyện tình huống.</span></span></button><div class="zalo-home"><button type="button" class="cta" id="bZalo"><span class="zalo-mark" aria-hidden="true">Zalo</span><span><b>Mời bạn qua Zalo</b><span>Gửi thiệp mời trang trọng có mã QR.</span></span></button>'+zaloMore("bZalo")+'</div></div>';
+  h+='<button class="cta" id="bAI2"><span class="tile"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M12 3v3M7 11h.01M17 11h.01M9 15h6M2 10v4m20-4v4"/></svg></span><span><b>Trợ lý AI</b><span>Giải thích, hỏi đáp, luyện tình huống.</span></span></button><div class="zalo-home"><button type="button" class="cta" id="bZalo"><span class="zalo-mark" aria-hidden="true">Zalo</span><span><b>Chia sẻ qua Zalo</b><span>Gửi thiệp mời có mã QR.</span></span></button></div></div>';
   
   render(h);
   document.getElementById("cShuf").onchange=function(){shuffleQ=this.checked;};
   document.getElementById("bAll").onclick=function(){SFX.click();start(idsOf(),"Toàn bộ");};
   document.getElementById("bWrong").onclick=function(){SFX.click();start(wrongIds(),"Câu sai");};
   document.getElementById("bAI2").onclick=function(){SFX.open();openAI({});};
-  ZaloGame.bind("bZalo",function(){return {invite:true};});
+  ZaloGame.bind("bZalo",function(){return {};});
     Array.prototype.forEach.call(document.querySelectorAll(".topic"),function(b){
     b.onclick=function(){SFX.click();var t=+b.getAttribute("data-t");start(idsOf(t),TOPICS[t].n,t);};
   });
@@ -1603,7 +1499,7 @@ function result(){
   }
   var rk=skipped.length?"Chưa hoàn thành bài – tiếp tục các câu chưa trả lời":pct>=90?"Kết quả bài luyện rất tốt":pct>=70?"Kết quả bài luyện khá tốt":pct>=50?"Cần ôn thêm một số nội dung":"Nên xem lại tài liệu và thử lại";
   if(pct>=70){SFX.win();confetti(pct>=90?170:100);}else{SFX.end();}
-  var h='<div class="card res"><div class="ring" style="--p:'+pct+'"><i>'+pct+'%</i></div><h2>'+rk+'</h2><div>Đúng <b>'+score+'/'+ansN+'</b> câu đã trả lời'+(skipped.length?' · <b>'+skipped.length+'</b> câu chưa làm':'')+' · +'+sessXP+' điểm · Cấp '+level()+'</div>'+zaloButton("resultZalo",ansN?"Gửi kết quả qua Zalo":"Mời bạn qua Zalo")+'</div><div class="row">';
+  var h='<div class="card res"><div class="ring" style="--p:'+pct+'"><i>'+pct+'%</i></div><h2>'+rk+'</h2><div>Đúng <b>'+score+'/'+ansN+'</b> câu đã trả lời'+(skipped.length?' · <b>'+skipped.length+'</b> câu chưa làm':'')+' · +'+sessXP+' điểm · Cấp '+level()+'</div>'+zaloButton("resultZalo")+'</div><div class="row">';
   if(skipped.length)h+='<button class="btn primary" id="bSk">Làm '+skipped.length+' câu chưa trả lời</button>';
   if(wrongNow.length)h+='<button class="btn primary" id="bRe">'+SVG.redo+' Làm lại '+wrongNow.length+' câu vừa sai</button>';
   h+='<button class="btn" id="bHome">'+SVG.home+' Về trang chủ</button><button class="btn gold" id="bSrc2">'+SVG.book+' Văn bản nguồn</button></div>';
@@ -1614,7 +1510,7 @@ function result(){
     });
   }
   render(h);
-  ZaloGame.bind("resultZalo",function(){return {round:shareRound,invite:!ansN};});
+  ZaloGame.bind("resultZalo",function(){return {round:shareRound};});
   var sk=document.getElementById("bSk");if(sk)sk.onclick=function(){SFX.click();start(skipped.slice(),"Câu chưa trả lời");};
   var r=document.getElementById("bRe");if(r)r.onclick=function(){SFX.click();start(wrongNow.slice(),"Làm lại câu sai");};
   document.getElementById("bHome").onclick=function(){SFX.click();home();};
@@ -1631,7 +1527,7 @@ function statsPage(){
   h+='<h3 class="sec">Trên thiết bị này · lũy kế</h3><div class="kpis kpis-local">'+
     kpi(LOCAL.visits,"lượt mở app")+kpi(LOCAL.sessions,"lượt làm bài")+kpi(LOCAL.answered,"lượt trả lời (mọi phiên bản)")+
     kpi(LOCAL.answered?Math.round(LOCAL.correct*100/LOCAL.answered)+"%":"–","tỷ lệ đúng")+kpi(all.c+"/"+all.n,"câu đúng trong bộ hiện tại")+kpi(XP.xp,"điểm tích lũy")+'</div>';
-  h+='<div class="lb-share">'+zaloButton("myZalo",all.c+all.w?"Gửi kết quả qua Zalo":"Mời bạn qua Zalo")+'</div>';
+  h+='<div class="lb-share">'+zaloButton("myZalo")+'</div>';
   h+='<h3 class="sec">Tiến độ theo bộ câu hiện tại</h3><table><tr><th>Nội dung</th><th>Đúng</th><th>Sai</th><th>Chưa làm</th></tr>';
   for(var t=1;t<=6;t++){var s=stat(idsOf(t));h+='<tr><td>'+TOPICS[t].n+'</td><td>'+s.c+'</td><td>'+s.w+'</td><td>'+(s.n-s.c-s.w)+'</td></tr>';}
   h+='</table>';
@@ -1669,8 +1565,8 @@ function statsPage(){
          '<button class="btn primary small" id="lbSave">'+(curName?'Cập nhật hạng':'Đăng ký xếp hạng')+'</button>'+
          (curName?'<button class="btn small" id="lbDel" title="Ẩn khỏi bảng xếp hạng">Ẩn tên</button>':'')+
          '</div><div id="lbMsg" class="sub" role="status" style="margin-top:6px"></div>'+
-         '<div class="lb-share">'+zaloButton("lbZalo",lb&&lb.me?"Gửi thứ hạng qua Zalo":curAll.c+curAll.w?"Gửi kết quả qua Zalo":"Mời bạn qua Zalo")+
-         '<span class="sub">Bạn có thể mời bạn bè chơi mà không cần đăng ký xếp hạng. Chọn dấu ba chấm để xem trước tin nhắn.</span></div></div>';
+         '<div class="lb-share">'+zaloButton("lbZalo")+
+         '<span class="sub">Chia sẻ thiệp mời có mã QR.</span></div></div>';
       if(lb&&lb.top&&lb.top.length){
         h+='<table><tr><th style="width:58px">Hạng</th><th>Biệt danh</th><th>Câu đúng</th><th>Điểm</th></tr>';
         lb.top.forEach(function(x){
@@ -1683,7 +1579,7 @@ function statsPage(){
       }
       box.innerHTML=h;
       var msgEl=document.getElementById("lbMsg"),inp=document.getElementById("lbNick");
-      ZaloGame.bind("lbZalo",function(){return {lb:lb,name:inp.value};});
+      ZaloGame.bind("lbZalo",function(){return {lb:lb};});
       var btnSave=document.getElementById("lbSave");
       btnSave.onclick=function(){
         var v=(inp.value||"").trim();
