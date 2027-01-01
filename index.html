@@ -7,6 +7,7 @@
 <title>Công tác Đảng ở cơ sở | V2027</title>
 <!-- UI PERFORMANCE PATCH 2027.3-P1; BANK/KEYS UNCHANGED -->
 <!-- READ SIZE PATCH 2027.3-P2; BANK/EXISTING KEYS UNCHANGED -->
+<!-- SIMPLE 128 PATCH 2027.3-P3; ALL QUESTIONS IN ONE BANK -->
 <style>
 :root{
   --bg:#f7f2ec;--bg2:#efe6db;--card:#ffffff;--ink:#1c2130;--muted:#69707f;--line:#e8dfd3;
@@ -693,6 +694,17 @@ html[data-read-size] #aiD .ai-in input,html[data-read-size] #drawer .search{font
 @media(max-width:560px){html[data-read-size] .qwrap .q{font-size:calc(23px * var(--read-scale))}html[data-read-size] .qwrap .opt{font-size:calc(18px * var(--read-scale))}html[data-read-size] .stat-panel table{font-size:calc(12px * var(--read-scale))}html[data-read-size] .view>table{font-size:calc(12.5px * var(--read-scale))}}
 @media(max-width:360px){html[data-read-size] .topic .t{font-size:calc(14px * var(--read-scale))}}
 @media(max-height:400px){#aiD.short>.font-tools{margin:0;padding-block:0}#aiD.short>.font-tools button{min-height:32px}}
+/* Trang chủ gọn: một dòng tiến độ, một thanh mảnh, hai nút. */
+.learning-card.learning-compact{display:grid;grid-template-columns:1fr;gap:7px;padding:11px 13px;border-radius:14px}
+.learning-compact-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.learning-compact-head>b{font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}
+.learning-compact-head>span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.learning-compact .progress-simple{height:5px;margin:0}
+.learning-compact .learning-actions .learnbar .btn{min-height:42px;padding:7px 5px;font-size:14px}
+.study-setting{margin-top:12px}
+html[data-read-size] .learning-compact-head>b{font-size:calc(16px * var(--read-scale))}
+html[data-read-size] .learning-compact-head>span{font-size:calc(12px * var(--read-scale))}
+@media(max-width:350px){.learning-compact .learning-actions .learnbar .btn{font-size:12px}.learning-card.learning-compact{padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -771,9 +783,10 @@ var LIB=[["Điều lệ và thi hành Điều lệ",[["Điều lệ Đảng Cộ
 function vnDate(){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).reduce(function(o,x){o[x.type]=x.value;return o;},{});return p.year+"-"+p.month+"-"+p.day;}
 var GROUP_NAMES={COT_LOI:"50 câu học trước",MO_RONG:"Học mở rộng",TET_2027:"Tết Đinh Mùi 2027",CHUYEN_TIEP:"Kỳ cũ / chuyển tiếp",CHUA_HIEU_LUC:"Văn bản mới · xem theo thời điểm"};
 function groupOf(q){return q[6].group;}
-function mainQ(q){return groupOf(q)==="COT_LOI"||groupOf(q)==="MO_RONG";}
+function currentQ(q){return groupOf(q)==="COT_LOI"||groupOf(q)==="MO_RONG";}
+function mainQ(q){return !!(q&&q[6]&&q[6].type==="single");}
 function groupIds(g,t){return Q.reduce(function(a,q,i){if(groupOf(q)===g&&(t==null||q[0]===t))a.push(i);return a;},[]);}
-function specialScope(q){var g=groupOf(q);return g==="TET_2027"?"Theo mùa: Tết Đinh Mùi 2027":g==="CHUYEN_TIEP"?"Kỳ cũ / chuyển tiếp: chỉ áp dụng trường hợp nêu trong câu":g==="CHUA_HIEU_LUC"?"Luật 38/2026/QH16: quy định này áp dụng từ 01/03/2027; xem đúng mốc hiệu lực":"";}
+function specialScope(q){var g=groupOf(q);return g==="TET_2027"?"Áp dụng dịp Tết Đinh Mùi 2027":g==="CHUYEN_TIEP"?(q[6].logical_id==="new236-03"?"Chuyển tiếp Quy định 236-QĐ/TW từ 24/12/2026; chỉ áp dụng khi chưa ban hành quy chế mới":"Riêng kỳ đánh giá năm 2026; không áp dụng cho kỳ 2027"):g==="CHUA_HIEU_LUC"?"Luật 38/2026/QH16: áp dụng quy định trong câu từ 01/03/2027":"";}
 var MIGRATE_V3={"q148":"q148","q059":"q059","q071":"q071","q214":"q214","q172":"q172","q051":"q051","q028":"q028","q169":"q169","q202":"q202","q200":"q200","q002":"q002","q003":"q003","q159":"q159","q153":"q153","q155":"q155","q157":"q157","q154":"q154","q146":"q146","q147":"q147","q215":"q215","q069":"q069","q167":"q167","q025":"q025","q027":"q027","q168":"q168","q108":"q108","q029":"q029","q114":"q114","q032":"q032","q077":"q077","q191":"q191","q177":"q177","q180":"q180","q182":"q182","q183":"q183","q184":"q184","q189":"q189","q134":"q134","q197":"q197","q018":"q018","q204":"q204"}, XP_ALIASES_V3={"v2027-3-q160-r2":"q160","v2027-3-q007-r2":"q007","v2027-3-q143-r2":"q143","v2027-3-q144-r2":"q144","q148":"q148","q059":"q059","q071":"q071","v2027-3-q212-r3":"q212","q214":"q214","v2027-3-q012-r3":"q012","v2027-3-q010-r2":"q010","v2027-3-q013-r2":"q013","v2027-3-q164-r2":"q164","v2027-3-q050-r3":"q050","v2027-3-q021-r2":"q021","v2027-3-q022-r2":"q022","q172":"q172","v2027-3-q072-r2":"q072","v2027-3-q074-r3":"q074","q051":"q051","v2027-3-q075-r2":"q075","q028":"q028","v2027-3-q030-r2":"q030","v2027-3-q031-r2":"q031","q169":"q169","v2027-3-q174-r3":"q174","v2027-3-q175-r2":"q175","v2027-3-q178-r2":"q178","v2027-3-q190-r2":"q190","v2027-3-q185-r2":"q185","v2027-3-q195-r2":"q195","v2027-3-q196-r3":"q196","v2027-3-q042-r3":"q042","v2027-3-q207-r3":"q207","v2027-3-q208-r3":"q208","v2027-3-q209-r3":"q209","v2027-3-q130-r2":"q130","v2027-3-q203-r2":"q203","q202":"q202","q200":"q200","v2027-3-q001-r3":"q001","q002":"q002","q003":"q003","v2027-3-q161-r2":"q161","v2027-3-q162-r2":"q162","q159":"q159","v2027-3-q163-r2":"q163","q153":"q153","v2027-3-q149-r2":"q149","q155":"q155","q157":"q157","v2027-3-q150-r3":"q150","q154":"q154","v2027-3-q145-r2":"q145","q146":"q146","q147":"q147","q215":"q215","v2027-3-q009-r3":"q009","v2027-3-q166-r3":"q166","v2027-3-q011-r3":"q011","q069":"q069","v2027-3-q070-r2":"q070","q167":"q167","q025":"q025","v2027-3-q104-r3":"q104","q027":"q027","q168":"q168","q108":"q108","q029":"q029","v2027-3-q170-r2":"q170","v2027-3-q076-r2":"q076","v2027-3-q110-r3":"q110","q114":"q114","q032":"q032","v2027-3-q117-r2":"q117","q077":"q077","v2027-3-q171-r2":"q171","q191":"q191","v2027-3-q176-r3":"q176","q177":"q177","v2027-3-q192-r2":"q192","v2027-3-q179-r2":"q179","v2027-3-q194-r3":"q194","q180":"q180","v2027-3-q181-r2":"q181","q182":"q182","q183":"q183","q184":"q184","v2027-3-q186-r2":"q186","v2027-3-q187-r3":"q187","v2027-3-q188-r3":"q188","q189":"q189","v2027-3-q193-r3":"q193","q134":"q134","q197":"q197","v2027-3-q132-r2":"q132","v2027-3-q079-r2":"q079","v2027-3-q139-r3":"q139","q018":"q018","v2027-3-q198-r2":"q198","v2027-3-q201-r2":"q201","q204":"q204","v2027-3-q039-r2":"q039","v2027-3-q124-r3":"q124","v2027-3-q036-r2":"q036","v2027-3-q125-r2":"q125","v2027-3-q128-r1":"q128"};
 var OLD_Q_IDS=["q001","q002","q003","q007","q143","q144","q145","q146","q147","q153","q154","q155","q159","q160","q161","q162","q009","q010","q011","q012","q013","q069","q070","q163","q164","q166","q167","q021","q022","q025","q027","q028","q029","q030","q031","q032","q072","q074","q075","q076","q077","q104","q108","q110","q114","q117","q168","q169","q170","q171","q172","q039","q124","q125","q036","q128","q174","q175","q176","q177","q178","q179","q180","q181","q182","q183","q184","q185","q186","q187","q188","q189","q190","q191","q192","q193","q194","q134","q195","q196","q197","q198","q200","q201","q202","q050","q051","q059","q148","q149","q150","q157","q203","q204","q018","q042","q130","q132","q207","q208","q079","q139","q209","q071","q212","q214","q215"];
 
@@ -924,7 +937,7 @@ var APP_INFO="Giới thiệu app: App ôn tập nghiệp vụ công tác Đảng
 function retrieveIDs(txt){
   var stop={"cua":1,"cho":1,"nhung":1,"mot":1,"cac":1,"khi":1,"nao":1,"the":1,"nao":1,"duoc":1,"khong":1,"la":1,"va":1,"co":1,"thi":1,"nay":1,"gi":1,"sao":1};
   var tk=aiNorm(txt).split(/[^a-z0-9]+/).filter(function(w){return w.length>=2&&!stop[w];});
-  var norm=aiNorm(txt);var sc=Q.map(function(q,i){var g=groupOf(q);if(!mainQ(q)&&!(g==="TET_2027"&&/tet|dinh mui|chi thi 21|21[- ]ct|qua tet/.test(norm))&&!(g==="CHUYEN_TIEP"&&/2026|chuyen tiep|236/.test(norm))&&!(g==="CHUA_HIEU_LUC"&&/38\/2026|01\/03\/2027|huong uoc/.test(norm)))return [0,i];var hay=aiNorm(q[1]+" "+correctText(q)+" "+q[3]+" "+refsForQuestion(q).map(function(r){return r.name;}).join(" ")),n=0;tk.forEach(function(w){if(hay.indexOf(w)>=0)n+=(w.length>3?2:1);});return [n,i];});
+  var norm=aiNorm(txt);var sc=Q.map(function(q,i){var g=groupOf(q);if(!currentQ(q)&&!(g==="TET_2027"&&/tet|dinh mui|chi thi 21|21[- ]ct|qua tet/.test(norm))&&!(g==="CHUYEN_TIEP"&&/2026|chuyen tiep|236/.test(norm))&&!(g==="CHUA_HIEU_LUC"&&/38\/2026|01\/03\/2027|huong uoc/.test(norm)))return [0,i];var hay=aiNorm(q[1]+" "+correctText(q)+" "+q[3]+" "+refsForQuestion(q).map(function(r){return r.name;}).join(" ")),n=0;tk.forEach(function(w){if(hay.indexOf(w)>=0)n+=(w.length>3?2:1);});return [n,i];});
   sc.sort(function(a,b){return b[0]-a[0];});
   return sc.filter(function(x){return x[0]>0;}).slice(0,5).map(function(x){return x[1];});
 }
@@ -1091,7 +1104,7 @@ function track(ev,data){
 }
 LOCAL.visits++;if(!LOCAL.first)LOCAL.first=Date.now();saveLocal();
 track("visit",{});
-var NICK="",LAST_LB="",RANK_V2027=false;try{RANK_V2027=localStorage.getItem("ontap_rank_v2027_3")==="1";}catch(e){}
+var NICK="",LAST_LB="",RANK_V2027=false;try{RANK_V2027=localStorage.getItem("ontap_rank_v2027_3_all128")==="1";}catch(e){}
 try{NICK=localStorage.getItem("ontap_nick")||"";}catch(e){}
 var SummaryService=(function(){
   var snapshot=null,pending=null,rankEpoch=0,newestRank=null;
@@ -1128,8 +1141,8 @@ function syncRank(nick,del,cb){
     .then(function(r){return r.json();})
     .then(function(j){
       if(j&&j.ok){
-        if(del){NICK="";LAST_LB="";RANK_V2027=false;try{localStorage.removeItem("ontap_nick");localStorage.removeItem("ontap_rank_v2027_3");}catch(e){}}
-        else{NICK=nick;LAST_LB=nick+"|"+all.c+"|"+XP.xp;RANK_V2027=true;try{localStorage.setItem("ontap_nick",nick);localStorage.setItem("ontap_rank_v2027_3","1");}catch(e){}}
+        if(del){NICK="";LAST_LB="";RANK_V2027=false;try{localStorage.removeItem("ontap_nick");localStorage.removeItem("ontap_rank_v2027_3");localStorage.removeItem("ontap_rank_v2027_3_all128");}catch(e){}}
+        else{NICK=nick;LAST_LB=nick+"|"+all.c+"|"+XP.xp;RANK_V2027=true;try{localStorage.setItem("ontap_nick",nick);localStorage.setItem("ontap_rank_v2027_3_all128","1");}catch(e){}}
       }
       if(j&&j.ok){ZaloGame.remember(del?null:j.lb);SummaryService.rememberRank(j.lb,del);}
       return j;
@@ -1217,6 +1230,9 @@ var ZaloGame=(function(){
         ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=2;ctx.strokeStyle=stroke;ctx.stroke();}
       }
       function rule(x1,x2,y){ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.strokeStyle="#d2a34b";ctx.lineWidth=3;ctx.stroke();}
+      rr(113,353,860,95,45,"#f8dea0");
+      text("6 chuyên đề  •  "+fmt(s.local.n)+" câu hỏi",543,378,32,true,red,810);
+      text("Lời giải kèm văn bản gốc  •  Trợ lý AI",543,421,29,true,red,810);
       var headingY=s.meta?480:495;
       rule(172,295,headingY);rule(791,914,headingY);
       text("THÀNH TÍCH CỦA TÔI",543,headingY,36,true,red,550);
@@ -1359,30 +1375,25 @@ function zaloButton(id){
 /* ---- trang chủ ---- */
 function home(){
   setKey(null);setNav("home");
-  var all=stat(idsOf()),learned=all.c+all.w,pc=all.n?Math.round(learned*100/all.n):0,core=groupIds("COT_LOI"),remainingCore=core.filter(function(i){return S[i]!=="c";}),unseenCore=remainingCore.filter(function(i){return S[i]!=="w";}),remainingAll=idsOf().filter(function(i){return S[i]!=="c";}),unseenAll=remainingAll.filter(function(i){return S[i]!=="w";}),continueIds=unseenCore.length?unseenCore:(remainingCore.length?remainingCore:(unseenAll.length?unseenAll:remainingAll));
+  var allIds=idsOf(),all=stat(allIds),learned=all.c+all.w,pc=all.n?Math.round(learned*100/all.n):0;
+  var unseen=allIds.filter(function(i){return S[i]!=="c"&&S[i]!=="w";}),review=wrongIds();
+  var nextIds=unseen.length?unseen:(review.length?review:allIds);
   var h='<div class="home-layout"><section class="hero home-banner" aria-labelledby="homeTitle">'+
     '<svg class="banner-ribbons" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ribbon1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8c1424" stop-opacity="0"/><stop offset=".66" stop-color="#f05e2b" stop-opacity=".65"/><stop offset="1" stop-color="#f8b94f" stop-opacity=".1"/></linearGradient><linearGradient id="ribbon2"><stop offset="0" stop-color="#ffce6f" stop-opacity="0"/><stop offset=".75" stop-color="#ffcf5c" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/></linearGradient></defs><path fill="url(#ribbon1)" d="M0 260 C280 120 600 350 1000 12 L1000 260Z"/><path d="M-70 283C260 78 573 303 1040 22" fill="none" stroke="url(#ribbon2)" stroke-width="3"/><path d="M-80 304C230 129 640 321 1060 70" fill="none" stroke="#fbba64" stroke-opacity=".24" stroke-width="1.5"/><path d="M450 -40C680 108 870 11 1070 145" fill="none" stroke="#ffb167" stroke-opacity=".14" stroke-width="28"/></svg>'+
     '<div class="banner-copy"><span class="banner-kicker">CẨM NANG NGHIỆP VỤ · V2027.3</span><h1 id="homeTitle">Tìm hiểu nghiệp vụ<br><strong>công tác Đảng ở cơ sở</strong></h1><p>Hiểu đúng quy định. Vận dụng đúng thực tiễn.</p></div>'+
     '<svg class="banner-emblem" viewBox="97 42 210 185" aria-hidden="true"><image href="'+FLAG_URI+'" x="0" y="0" width="430" height="285" filter="url(#isolateHammer)"/></svg></section>'+
-    '<section class="learning-card learning-simple" aria-label="Tiến độ học tập"><div class="learning-main"><div class="learning-copy"><small>TIẾN ĐỘ HỌC TẬP</small><b>'+learned+'/'+all.n+' <span>câu đã học</span></b><div class="progress-simple" role="progressbar" aria-label="Số câu đã học" aria-valuemin="0" aria-valuemax="'+all.n+'" aria-valuenow="'+learned+'"><i style="width:'+pc+'%"></i></div><div class="learning-counts"><span><i class="legend-dot mastered"></i>'+all.c+' đúng</span><span><i class="legend-dot review-dot"></i>'+all.w+' cần ôn</span></div></div></div>'+
-    '<div class="learning-actions"><div class="row two learnbar"><button class="btn primary" id="bContinue">'+SVG.play+' '+(learned?(continueIds.length?'Tiếp tục học':'Ôn lại kiến thức'):'Bắt đầu học')+'</button><button class="btn" id="bWrong"'+(all.w?'':' disabled')+'>'+SVG.redo+' Ôn câu sai ('+all.w+')</button></div></div></section></div>';
-  h+='<h3 class="sec">6 chuyên đề · '+all.n+' câu hiện hành</h3><div class="grid">';
+    '<section class="learning-card learning-simple learning-compact" aria-label="Tiến độ học tập"><div class="learning-compact-head"><b>Đã học '+learned+'/'+all.n+' câu</b><span>'+all.c+' đúng · '+all.w+' cần ôn</span></div><div class="progress-simple" role="progressbar" aria-label="Số câu đã học" aria-valuemin="0" aria-valuemax="'+all.n+'" aria-valuenow="'+learned+'"><i style="width:'+pc+'%"></i></div>'+
+    '<div class="learning-actions"><div class="row two learnbar"><button class="btn primary" id="bContinue">'+SVG.play+' '+(learned?(unseen.length?'Tiếp tục học':(review.length?'Học tiếp':'Ôn tập')):'Bắt đầu học')+'</button><button class="btn" id="bWrong"'+(all.w?'':' disabled')+'>'+SVG.redo+' Ôn câu sai ('+all.w+')</button></div></div></section></div>';
+  h+='<h3 class="sec">6 chuyên đề · '+all.n+' câu hỏi</h3><div class="grid">';
   for(var t=1;t<=6;t++){
     var s=stat(idsOf(t)),p=Math.round(s.c*100/s.n);
     h+='<button class="topic" data-t="'+t+'" style="--c1:'+HUE[t][0]+';--c2:'+HUE[t][1]+';animation-delay:'+(t*70)+'ms"><span class="tile">'+ICON[t]+'</span><span class="bd"><b>'+TOPICS[t].n+'</b><span class="t">'+esc(TOPICS[t].t)+'</span><small>'+s.n+' câu · đúng '+s.c+(s.w?' · sai '+s.w:'')+' · '+p+'%</small><div class="meter"><i style="width:'+p+'%"></i></div></span></button>';
   }
-  h+='</div><details class="study-options"><summary>Chọn cách học khác</summary><div class="row two"><button class="btn" id="bCore">Học 50 câu cốt lõi</button><button class="btn" id="bMore">Học mở rộng (69)</button></div><div class="row"><button class="btn" id="bAll">Ôn toàn bộ ('+all.n+')</button></div><label class="chk"><input type="checkbox" id="cShuf"'+(shuffleQ?' checked':'')+'> Xáo thứ tự câu hỏi</label></details><h3 class="sec">Học theo thời điểm · 9 câu riêng</h3><div class="row"><button class="btn gold" id="bTet">Tết Đinh Mùi (2)</button><button class="btn" id="bTransition">Kỳ cũ / chuyển tiếp (6)</button><button class="btn" id="bFuture">Luật mới từ 01/03/2027 (1)</button></div><p class="history-note">Những câu theo thời điểm giúp tra cứu; không tính vào bảng xếp hạng bộ hiện hành.</p><h3 class="sec">Công cụ hỗ trợ</h3><div class="utilities">';
+  h+='</div><h3 class="sec">Công cụ hỗ trợ</h3><div class="utilities">';
   h+='<button class="cta" id="bAI2"><span class="tile"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M12 3v3M7 11h.01M17 11h.01M9 15h6M2 10v4m20-4v4"/></svg></span><span><b>Trợ lý AI</b><span>Giải thích, hỏi đáp, luyện tình huống.</span></span></button><div class="zalo-home"><button type="button" class="cta" id="bZalo"><span class="zalo-mark" aria-hidden="true">Zalo</span><span><b>Chia sẻ qua Zalo</b><span>Gửi thiệp mời có mã QR.</span></span></button></div></div>';
   
   render(h);
-  document.getElementById("cShuf").onchange=function(){shuffleQ=this.checked;};
-  document.getElementById("bContinue").onclick=function(){SFX.click();start(continueIds.length?continueIds:core,remainingCore.length?"50 câu học trước":(continueIds.length?"Học tiếp bộ hiện hành":"Ôn 50 câu cốt lõi"));};
-  document.getElementById("bCore").onclick=function(){SFX.click();start(groupIds("COT_LOI"),"50 câu học trước");};
-  document.getElementById("bAll").onclick=function(){SFX.click();start(idsOf(),"Toàn bộ hiện hành");};
-  document.getElementById("bMore").onclick=function(){SFX.click();start(groupIds("MO_RONG"),"Học mở rộng");};
-  document.getElementById("bTet").onclick=function(){SFX.click();start(groupIds("TET_2027"),"Tết Đinh Mùi 2027");};
-  document.getElementById("bTransition").onclick=function(){SFX.click();start(groupIds("CHUYEN_TIEP"),"Kỳ cũ / chuyển tiếp");};
-  document.getElementById("bFuture").onclick=function(){SFX.click();start(groupIds("CHUA_HIEU_LUC"),"Luật mới từ 01/03/2027");};
+  document.getElementById("bContinue").onclick=function(){SFX.click();start(nextIds,unseen.length?"Học tập":(review.length?"Ôn câu sai":"Ôn tập"),0,true);};
   document.getElementById("bWrong").onclick=function(){SFX.click();start(wrongIds(),"Câu sai");};
   document.getElementById("bAI2").onclick=function(){SFX.open();openAI({});};
   ZaloGame.bind("bZalo",function(){return {};});
@@ -1448,10 +1459,11 @@ function drawCompound(i,q,opts,H){
 }
 
 var curT=0,hist={},done=[],answeredCur=false;
-function start(ids,lb,tp){curT=tp||0;hist={};done=[];drafts={};answeredCur=false;
+function start(ids,lb,tp,prioritize){curT=tp||0;hist={};done=[];drafts={};answeredCur=false;
   if(!ids.length)return;
   ac();
-  queue=shuffleQ?shuffle(ids):ids.slice();pos=0;score=0;wrongNow=[];label=lb;streak=0;sessXP=0;
+  if(prioritize&&shuffleQ){var first=ids.filter(function(i){return groupOf(Q[i])==="COT_LOI";}),rest=ids.filter(function(i){return groupOf(Q[i])!=="COT_LOI";});queue=shuffle(first).concat(shuffle(rest));}
+  else queue=shuffleQ?shuffle(ids):ids.slice();pos=0;score=0;wrongNow=[];label=lb;streak=0;sessXP=0;
   LOCAL.sessions++;saveLocal();track("start",{label:lb,n:ids.length});
   showQ();
 }
@@ -1463,7 +1475,7 @@ function showQ(){
   locked=!!H;
   var h='<div class="qtop"><button class="btn small" id="bExit">'+SVG.back+' Thoát bài</button><span class="tag">'+esc(label)+'</span><span class="stat"><span>🔥 <em>'+streak+'</em></span><span>✨ <em>'+sessXP+'</em></span></span></div>';
   h+='<div class="pbar"><i style="width:'+Math.round(done.length*100/queue.length)+'%"></i></div><div class="sub">Câu '+(pos+1)+'/'+queue.length+' · đã trả lời '+done.length+'</div>';
-  h+='<div class="card qwrap"><span class="tag" style="background:'+HUE[q[0]][0]+'1a;color:'+HUE[q[0]][0]+'">'+TOPICS[q[0]].n+'</span>'+(specialScope(q)?'<p class="history-note">'+esc(specialScope(q))+' · không tính điểm xếp hạng</p>':'')+'<div class="q">'+esc(q[1])+'</div><div id="opts"></div><div id="fb"></div>';
+  h+='<div class="card qwrap"><span class="tag" style="background:'+HUE[q[0]][0]+'1a;color:'+HUE[q[0]][0]+'">'+TOPICS[q[0]].n+'</span>'+(specialScope(q)?'<p class="history-note">'+esc(specialScope(q))+'</p>':'')+'<div class="q">'+esc(q[1])+'</div><div id="opts"></div><div id="fb"></div>';
   h+='<div class="navrow"><button class="btn" id="bPrev"'+(pos>0?'':' disabled')+'>← Câu trước</button><button class="btn primary" id="bNext">'+(pos+1>=queue.length?'Xem kết quả 🏁':'Câu sau →')+'</button></div></div>';
   render(h);
   document.getElementById("bExit").onclick=function(){SFX.click();home();};
@@ -1606,10 +1618,11 @@ function statsPage(){
   h+='</table>';
   var old=historicalProgress().filter(function(x){return x.available;});
   if(old.length){h+='<h3 class="sec">Kết quả bộ câu trước đây</h3><table class="history-table"><tr><th>Bộ câu</th><th>Đúng</th><th>Sai</th><th>Chưa làm</th></tr>';old.forEach(function(x){h+='<tr><td>'+esc(x.name)+'</td><td>'+x.c+'</td><td>'+x.w+'</td><td>'+(x.n-x.c-x.w)+'</td></tr>';});h+='</table><p class="history-note">Kết quả cũ giữ nguyên để tra lại; không cộng nhầm câu của ngân hàng cũ vào ngân hàng hiện tại. Điểm tích lũy đã có được giữ, không cộng trùng.</p>';}
-  h+='<div class="row" style="justify-content:center;margin-top:14px"><button class="btn small" id="bReset">Đặt lại tiến độ bộ câu hiện tại</button></div>';
-  h+='<p class="history-note">Thống kê chung vẫn dùng máy chủ cũ. Bộ 107 câu trước được lưu riêng; câu không đổi cách chấm được chuyển tiến độ, câu đã sửa cần học lại. Điểm tích lũy, biệt danh và lượt sử dụng được giữ. Bảng xếp hạng chỉ chuyển sang bộ 119 câu hiện hành khi người học chủ động cập nhật hạng.</p></section>';
+  h+='<label class="chk study-setting"><input type="checkbox" id="statShuffle"'+(shuffleQ?' checked':'')+'> Xáo thứ tự câu hỏi</label><div class="row" style="justify-content:center;margin-top:14px"><button class="btn small" id="bReset">Đặt lại tiến độ bộ câu hiện tại</button></div>';
+  h+='<p class="history-note">Lịch sử học, điểm tích lũy và biệt danh được giữ nguyên. Bộ câu hỏi hiện tại có 128 câu; để chuyển kết quả xếp hạng đã lưu sang bộ mới, nhấn Cập nhật hạng.</p></section>';
   render(h);
   ZaloGame.bind("myZalo",function(){return {};});
+  document.getElementById("statShuffle").onchange=function(){shuffleQ=this.checked;};
   function statTab(personal){
     var glob=document.getElementById("sglobal"),self=document.getElementById("spersonal"),gTab=document.getElementById("statGlobalTab"),pTab=document.getElementById("statPersonalTab");
     glob.hidden=personal;self.hidden=!personal;gTab.classList.toggle("on",!personal);pTab.classList.toggle("on",personal);
@@ -1617,7 +1630,7 @@ function statsPage(){
   }
   document.getElementById("statGlobalTab").onclick=function(){statTab(false);};
   document.getElementById("statPersonalTab").onclick=function(){statTab(true);};
-  document.getElementById("bReset").onclick=function(){if(confirm("Đặt lại tiến độ của bộ V2027.3? Điểm tích lũy, biệt danh, lượt sử dụng, lịch sử phiên bản trước và thứ hạng đã lưu trên máy chủ vẫn giữ nguyên.")){S={};save();LAST_LB="";RANK_V2027=false;try{localStorage.removeItem("ontap_rank_v2027_3");}catch(e){}statsPage();document.getElementById("statPersonalTab").click();}};
+  document.getElementById("bReset").onclick=function(){if(confirm("Đặt lại tiến độ của bộ V2027.3? Điểm tích lũy, biệt danh, lượt sử dụng, lịch sử phiên bản trước và thứ hạng đã lưu trên máy chủ vẫn giữ nguyên.")){S={};save();LAST_LB="";RANK_V2027=false;try{localStorage.removeItem("ontap_rank_v2027_3_all128");}catch(e){}statsPage();document.getElementById("statPersonalTab").click();}};
   var g=document.getElementById("sglobal");
   if(!STATS_URL){
     g.innerHTML='<div class="card"><b>Thống kê chung chưa được bật.</b><br><span class="sub">Hiện app chỉ đếm trên thiết bị này. Để theo dõi tổng số người và lượt học của tất cả mọi người, cần gắn Google Apps Script rồi dán địa chỉ vào biến STATS_URL trong app.</span></div>';
@@ -1633,7 +1646,7 @@ function statsPage(){
       var curAll=stat(idsOf()),med=["","🥇","🥈","🥉"];
       var h='<h3 class="sec">🏆 Bảng xếp hạng người học</h3><div class="card">';
       if(lb&&lb.me){
-        h+='<div class="lb-badge">🏅 Hạng của bạn: <b>#'+esc(lb.me.r)+' / '+esc(lb.total)+'</b> · <b>'+esc(lb.me.c)+'/'+esc(lb.me.n||'–')+'</b> câu đúng · <b>'+esc(lb.me.xp)+'</b> điểm</div>';
+        h+='<div class="lb-badge">🏅 Hạng của bạn: <b>#'+esc(lb.me.r)+' / '+esc(lb.total)+'</b> · <b>'+esc(lb.me.c)+'/'+esc(lb.me.n||'–')+'</b> câu đúng · <b>'+esc(lb.me.xp)+'</b> điểm'+(Number(lb.me.n)!==curAll.n?'<div class="sub">Kết quả đã lưu từ bộ cũ. Nhấn Cập nhật hạng để dùng bộ '+curAll.n+' câu.</div>':'')+'</div>';
       }else{
         h+='<div><b>Đăng ký biệt danh để xếp hạng</b> <span class="sub">(hiện tại bạn có '+curAll.c+'/'+curAll.n+' câu đúng · '+XP.xp+' điểm)</span></div>';
       }
@@ -1662,7 +1675,7 @@ function statsPage(){
       btnSave.onclick=function(){
         var v=(inp.value||"").trim();
         if(v.length<2){msgEl.textContent="Tên hoặc biệt danh cần ít nhất 2 ký tự.";return;}
-        if(!RANK_V2027&&!confirm("Cập nhật hạng theo bộ V2027.3 ("+idsOf().length+" câu hiện hành)? Hạng cũ trên máy chủ sẽ được cập nhật theo số câu đúng của bộ mới; điểm tích lũy và lịch sử trên thiết bị vẫn giữ. Người học khác không bị thay đổi."))return;
+        if(!RANK_V2027&&!confirm("Cập nhật hạng theo bộ "+idsOf().length+" câu? Kết quả xếp hạng trước của bạn sẽ được cập nhật; điểm tích lũy và lịch sử học vẫn giữ. Người học khác không bị thay đổi."))return;
         btnSave.disabled=true;msgEl.textContent="Đang cập nhật bảng xếp hạng…";
         syncRank(v,false,function(j){
           btnSave.disabled=false;
@@ -1697,7 +1710,7 @@ function statsPage(){
       }
       if(maySync&&d.lb&&g.isConnected&&!g.hidden&&!rankInFlight&&!lbDirty&&!(document.activeElement&&document.activeElement.id==="lbNick")){
         var curAll=stat(idsOf());
-        if(NICK&&RANK_V2027&&(!d.lb.me||d.lb.me.c!==curAll.c||d.lb.me.xp!==XP.xp)&&LAST_LB!==NICK+"|"+curAll.c+"|"+XP.xp){
+        if(NICK&&RANK_V2027&&(!d.lb.me||Number(d.lb.me.n)!==curAll.n||d.lb.me.c!==curAll.c||d.lb.me.xp!==XP.xp)&&LAST_LB!==NICK+"|"+curAll.c+"|"+XP.xp){
           syncRank(NICK,false,function(j){if(j&&j.ok&&j.lb&&g.isConnected&&!lbDirty&&!(document.activeElement&&document.activeElement.id==="lbNick"))drawLB(j.lb);});
         }
       }
